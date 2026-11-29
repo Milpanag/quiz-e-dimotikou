@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grammar Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap">
+<style>
+/* VOICE: friendly, encouraging school workbook for a young learner
+   IDEA: an exercise book page — ruled paper, red margin, teacher's ticks
+   PICTURE: the live score ring + per-part progress bars, then the working quiz
+   COLOUR and TYPE: paper white, ink blue, margin red, tick green; Fredoka titles, Nunito body
+   LAYOUT: one column up to 820px, sticky part links, stacked on phones */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf5,#12161d);--card:light-dark(#ffffff,#1a2029);--ink:light-dark(#1b2433,#e8ecf2);--mute:light-dark(#5d6878,#9aa6b6);--line:light-dark(#dfe5ee,#2a3340);--blue:light-dark(#1f5fbf,#7fb2ff);--blue2:light-dark(#e8f0fc,#1c2b44);--red:light-dark(#d8414a,#ff7a80);--green:light-dark(#178a4f,#5fd394);--greenbg:light-dark(#e6f6ed,#16301f);--redbg:light-dark(#fdecec,#3a1c1f);--yel:light-dark(#fff6d6,#2e2914)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,6vw,48px)}h2{font-size:clamp(26px,4vw,34px);margin-bottom:8px}h3{font-size:21px;margin:26px 0 6px}
+.wrap{max-width:820px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{padding:clamp(24px,4vw,48px) 0}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:8px;align-items:center;overflow-x:auto;padding-block:8px}
+nav a{flex:none;text-decoration:none;color:var(--blue);font-weight:700;padding:8px 14px;border-radius:99px;background:var(--blue2);min-height:40px;display:flex;align-items:center}
+nav .sc{margin-inline-start:auto;flex:none;font-weight:700;color:var(--mute)}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,4vw,36px);border-inline-start:6px solid var(--red)}
+.hero p{color:var(--mute);margin:10px 0 0}
+.ring{display:grid;place-items:center;position:relative}
+.ring svg{width:min(190px,100%);height:auto;transform:rotate(-90deg)}
+.ring .num{position:absolute;text-align:center;font-family:Fredoka,sans-serif}
+.ring .num b{display:block;font-size:40px;line-height:1}.ring .num span{font-size:14px;color:var(--mute)}
+.bars{margin-top:18px;display:grid;gap:10px}
+.bar{font-size:14px;font-weight:700}.bar i{display:block;height:10px;border-radius:9px;background:var(--line);margin-top:4px;overflow:hidden}.bar i s{display:block;height:100%;background:var(--green);width:0;transition:width .4s}
+@media(prefers-reduced-motion:reduce){.bar i s{transition:none}}
+.sec{margin-top:34px}
+.intro{color:var(--mute);margin:0 0 6px}
+.tip{background:var(--yel);border-radius:12px;padding:10px 14px;font-size:15px;margin:8px 0 14px}
+.q{display:grid;grid-template-columns:38px minmax(0,1fr);gap:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}
+.q.ok{border-color:var(--green);background:var(--greenbg)}.q.no{border-color:var(--red);background:var(--redbg)}
+.qn{font-family:Fredoka,sans-serif;font-size:18px;color:var(--red);text-align:center;padding-top:6px}
+.qp{line-height:2.2}
+.qp input{font:inherit;font-size:16px;width:9.5em;max-width:100%;padding:6px 10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}
+.qp input.w{width:100%;margin-top:4px}
+.qp input:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.qp b{color:var(--blue)}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+button{font:inherit;cursor:pointer;border-radius:12px;min-height:44px;padding:8px 16px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:700}
+.opt.pick-ok{background:var(--green);border-color:var(--green);color:#fff}.opt.pick-no{background:var(--red);border-color:var(--red);color:#fff}.opt.show-ok{border-color:var(--green);color:var(--green)}
+.opt:disabled{cursor:default;opacity:1}
+.acts{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.chk{background:var(--blue);border-color:var(--blue);color:#fff}
+.hintb{color:var(--mute)}
+.hint{margin-top:8px;font-size:15px;background:var(--yel);border-radius:10px;padding:8px 12px}
+.fb{margin-top:8px;font-size:15px;font-weight:600}.ok .fb{color:var(--green)}.no .fb{color:var(--red)}
+.fb em{display:block;font-style:normal;font-weight:400;color:var(--ink)}
+.reset{margin-top:6px;color:var(--mute);font-size:15px}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:10px 0;padding:0 16px}
+summary{cursor:pointer;font-family:Fredoka,sans-serif;font-size:20px;padding:14px 0;min-height:44px}
+table{border-collapse:collapse;width:100%;margin:6px 0 16px;font-size:16px}
+th,td{text-align:start;padding:7px 8px;border-bottom:1px solid var(--line)}th{color:var(--mute);font-size:14px}
+.scroll{overflow-x:auto}
+ol.u{padding-inline-start:20px}ol.u li{margin:6px 0}
+.done{text-align:center;padding:30px 0 50px;color:var(--mute)}
+@media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr)}.ring svg{width:150px}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav><div class="wrap"><a href="./">← All quizzes</a><a href="#theory">Theory</a><a href="#part-a">Part A: Verbs</a><a href="#part-b">Part B: Present Perfect</a><a href="#part-c">Part C: Unit 5 practice</a><span class="sc" id="navsc"></span></div></nav>
+
+<main class="wrap">
+<section class="band">
+  <div class="hero">
+    <div>
+      <h1>Irregular Verbs &amp; Present Perfect</h1>
+      <p>All 65 verbs from page 164, Present Perfect Simple, and extra Unit 5 practice (Past Simple or Present Perfect). Read the theory, then answer. Tap <b>Hint</b> if you get stuck. Your answers are saved on this device.</p>
+      <div class="bars" id="bars"></div>
+    </div>
+    <div class="ring" aria-live="polite">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--line)" stroke-width="12"/><circle id="arc" cx="60" cy="60" r="50" fill="none" stroke="var(--green)" stroke-width="12" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16"/></svg>
+      <div class="num"><b id="pct">0</b><span id="tot">correct</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="theory">
+  <h2>Theory</h2>
+  <details><summary>1. Irregular verbs: the three forms</summary>
+    <p>Regular verbs add <b>-ed</b> (play – played – played). Irregular verbs change in their own way.</p>
+    <table class="stack"><thead><tr><th>Column</th><th>Used for</th><th>Example</th></tr></thead><tbody>
+      <tr><td>1. Infinitive</td><td>present, future, after can / will / to</td><td>I <b>eat</b> breakfast.</td></tr>
+      <tr><td>2. Past simple</td><td>finished actions in the past</td><td>I <b>ate</b> at 8.</td></tr>
+      <tr><td>3. Past participle</td><td>Present Perfect: have/has + 3rd column</td><td>I <b>have eaten</b>.</td></tr>
+    </tbody></table>
+    <p>Learn them in groups with the same pattern. Watch the look-alikes: <b>fell</b> (fall) / <b>felt</b> (feel), <b>left</b> (leave) / <b>lent</b> (lend) / <b>led</b> (lead), <b>taught</b> (teach) / <b>thought</b> (think), <b>brought</b> (bring) / <b>bought</b> (buy).</p>
+  </details>
+  <div id="verbgroups"></div>
+  <details><summary>Present Perfect: form</summary>
+    <p><b>have / has + past participle (3rd column)</b></p>
+    <table class="stack"><thead><tr><th></th><th>Positive</th><th>Negative</th><th>Question</th></tr></thead><tbody>
+      <tr><td>I / you / we / they</td><td>I <b>have</b> (I've) eaten.</td><td>I <b>haven't</b> eaten.</td><td><b>Have</b> you eaten?</td></tr>
+      <tr><td>he / she / it</td><td>She <b>has</b> (she's) eaten.</td><td>She <b>hasn't</b> eaten.</td><td><b>Has</b> she eaten?</td></tr>
+    </tbody></table>
+    <p>Short answers: Yes, I have. / No, she hasn't. The main verb is ALWAYS the 3rd column: <s>I have went</s> → I have <b>gone</b>.</p>
+  </details>
+  <details><summary>Present Perfect: when we use it</summary>
+    <ol class="u">
+      <li><b>Life experiences</b>, no exact time: <i>Have you ever eaten sushi? She has never flown.</i></li>
+      <li><b>Recent actions with a result now</b>: <i>I have lost my keys</i> (I can't open the door).</li>
+      <li><b>From the past until now</b> with for / since: <i>We have lived here for five years.</i></li>
+      <li><b>Unfinished time</b> (today, this week): <i>I have drunk three glasses of water today.</i></li>
+    </ol>
+    <p><i>She has <b>gone</b> to Paris</i> = she is there now. <i>She has <b>been</b> to Paris</i> = she went and came back.</p>
+  </details>
+  <details><summary>Present Perfect: time words</summary>
+    <table class="stack"><thead><tr><th>Word</th><th>Meaning</th><th>Example</th></tr></thead><tbody>
+      <tr><td>ever</td><td>at any time (questions)</td><td>Have you <b>ever</b> seen a whale?</td></tr>
+      <tr><td>never</td><td>at no time</td><td>I have <b>never</b> seen a whale.</td></tr>
+      <tr><td>just</td><td>a moment ago</td><td>She has <b>just</b> left.</td></tr>
+      <tr><td>already</td><td>sooner than expected</td><td>I have <b>already</b> done it.</td></tr>
+      <tr><td>yet</td><td>until now, at the END of negatives and questions</td><td>Have you finished <b>yet</b>?</td></tr>
+      <tr><td>for</td><td>a period of time</td><td><b>for</b> two hours, <b>for</b> a week</td></tr>
+      <tr><td>since</td><td>a starting point</td><td><b>since</b> Monday, <b>since</b> 2019</td></tr>
+    </tbody></table>
+  </details>
+  <details><summary>Present Perfect or Past Simple?</summary>
+    <table class="stack"><thead><tr><th>Present Perfect: time not said / not finished</th><th>Past Simple: finished time said</th></tr></thead><tbody>
+      <tr><td>I <b>have seen</b> that film.</td><td>I <b>saw</b> that film <b>yesterday</b>.</td></tr>
+      <tr><td>She <b>has lost</b> her phone.</td><td>She <b>lost</b> her phone <b>last week</b>.</td></tr>
+      <tr><td>Have you <b>ever been</b> to Italy?</td><td>When <b>did</b> you <b>go</b> to Italy?</td></tr>
+    </tbody></table>
+    <p><b>Golden rule:</b> yesterday, last week, ago, in 2020, when...? → Past Simple.</p>
+  </details>
+  <details><summary>Common mistakes</summary>
+    <table class="stack"><thead><tr><th>Wrong</th><th>Right</th><th>Why</th></tr></thead><tbody>
+      <tr><td><s>I have went</s></td><td>I have <b>been</b> / <b>gone</b></td><td>have + 3rd column</td></tr>
+      <tr><td><s>She have eaten</s></td><td>She <b>has</b> eaten</td><td>he / she / it → has</td></tr>
+      <tr><td><s>I have seen it yesterday</s></td><td>I <b>saw</b> it yesterday</td><td>finished time → Past Simple</td></tr>
+      <tr><td><s>What have you done last night?</s></td><td>What <b>did</b> you <b>do</b> last night?</td><td>finished time → Past Simple</td></tr>
+      <tr><td><s>Did you saw it?</s></td><td>Did you <b>see</b> it?</td><td>did + 1st column</td></tr>
+      <tr><td><s>I have lived here since 3 years</s></td><td>... <b>for</b> 3 years</td><td>for + period, since + start</td></tr>
+      <tr><td><s>I was here for two years</s> (and I still am)</td><td>I <b>have been</b> here for two years</td><td>still true now → Present Perfect</td></tr>
+      <tr><td><s>Since then I love it</s></td><td>Since then I <b>have loved</b> it</td><td>since → Present Perfect</td></tr>
+    </tbody></table>
+  </details>
+</section>
+
+<section id="part-a" class="sec"><h2>Part A: Irregular verbs</h2><div id="qa"></div></section>
+<section id="part-b" class="sec"><h2>Part B: Present Perfect</h2><div id="qb"></div></section>
+<section id="part-c" class="sec"><h2>Part C: Unit 5 practice</h2><p class="intro">Exercises like the ones in the book (10–14), plus extra practice on how we make and use the Present Perfect.</p><div id="qc"></div></section>
+<p class="done" id="done"></p>
+</main>
+
+<script>
+{
+const G={
+A:{t:'Group A: all three the same (A–A–A)',v:[['cut','cut','cut'],['hit','hit','hit'],['hurt','hurt','hurt'],['put','put','put'],['read','read (say "red")','read (say "red")']]},
+B:{t:'Group B: past simple = past participle (A–B–B)',v:[['bring','brought','brought','-ought / -aught'],['buy','bought','bought','-ought / -aught'],['think','thought','thought','-ought / -aught'],['catch','caught','caught','-ought / -aught'],['teach','taught','taught','-ought / -aught'],['feel','felt','felt','ends in -t'],['keep','kept','kept','ends in -t'],['leave','left','left','ends in -t'],['lose','lost','lost','ends in -t'],['meet','met','met','ends in -t'],['sleep','slept','slept','ends in -t'],['spend','spent','spent','ends in -t'],['lend','lent','lent','ends in -t'],['build','built','built','ends in -t'],['feed','fed','fed','ends in -d'],['lead','led','led','ends in -d'],['hear','heard','heard','ends in -d'],['have','had','had','ends in -d'],['make','made','made','ends in -d'],['pay','paid','paid','ends in -d'],['say','said','said','ends in -d'],['sell','sold','sold','ends in -d'],['tell','told','told','ends in -d'],['find','found','found','ends in -d'],['stand','stood','stood','ends in -d'],['understand','understood','understood','ends in -d'],['get','got','got','short vowel change'],['shine','shone','shone','short vowel change'],['sit','sat','sat','short vowel change'],['win','won','won','short vowel change']]},
+C:{t:'Group C: infinitive = past participle (A–B–A)',v:[['become','became','become'],['come','came','come'],['run','ran','run']]},
+D:{t:'Group D: all three different (A–B–C)',v:[['begin','began','begun','i – a – u'],['drink','drank','drunk','i – a – u'],['ring','rang','rung','i – a – u'],['sing','sang','sung','i – a – u'],['swim','swam','swum','i – a – u'],['blow','blew','blown','-ew – -own'],['grow','grew','grown','-ew – -own'],['know','knew','known','-ew – -own'],['fly','flew','flown','-ew – -own'],['draw','drew','drawn','-ew – -awn'],['break','broke','broken','-o- – -en'],['choose','chose','chosen','-o- – -en'],['forget','forgot','forgotten','-o- – -en'],['speak','spoke','spoken','-o- – -en'],['wake','woke','woken','-o- – -en'],['drive','drove','driven','-o- – -en'],['ride','rode','ridden','-o- – -en'],['write','wrote','written','-o- – -en (double t)'],['eat','ate','eaten','-en'],['fall','fell','fallen','-en'],['give','gave','given','-en'],['see','saw','seen','-en'],['take','took','taken','-en'],['wear','wore','worn','-ore – -orn'],['be','was / were','been','special'],['do','did','done','special'],['go','went','gone','special']]}
+};
+const pat={};for(const k in G)for(const r of G[k].v)pat[r[0]]=r[3]?`${G[k].t.split(':')[0]}, pattern: ${r[3]}`:G[k].t.split(':')[0];
+
+document.getElementById('verbgroups').innerHTML=Object.values(G).map(g=>`<details><summary>${g.t}</summary><div class="scroll"><table><thead><tr><th>Infinitive</th><th>Past simple</th><th>Past participle</th>${g.v[0][3]?'<th>Pattern</th>':''}</tr></thead><tbody>${g.v.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td>${r[3]?`<td>${r[3]}</td>`:''}</tr>`).join('')}</tbody></table></div></details>`).join('');
+
+const S='___';
+const a1rows=[['be',0],['begin',1],['blow',0],['break',2],['choose',0],['do',0],['draw',1],['drink',0],['drive',2],['fall',0],['fly',0],['forget',1],['give',0],['go',0],['grow',2],['know',0],['ride',0],['ring',1],['see',0],['sing',0],['speak',2],['swim',0],['take',1],['wake',0],['write',0]];
+const D=Object.fromEntries(G.D.v.map(r=>[r[0],r]));
+const a1=a1rows.map(([v,g])=>{const r=D[v];const f=[r[0],r[1],r[2]];const ans=[];const p=f.map((x,i)=>{if(i===g)return `<b>${x}</b>`;ans.push(x==='was / were'?['was/were','was / were','was','were','was, were','was or were']:[x]);return S}).join(' → ');return {t:'txt',p,a:ans,h:pat[v],e:`${r[0]} – ${r[1]} – ${r[2]}`}});
+
+const mc=(p,o,c,h,e)=>({t:'mc',p,o,c,h,e});
+const tx=(p,a,h,e)=>({t:'txt',p,a:a.map(x=>Array.isArray(x)?x:[x]),h,e});
+const sent=(s,v,ans)=>tx(s.replace('___',S),[ans],pat[v],`${v} – ${ans}`);
+
+const SECTIONS=[
+{part:'qa',id:'a1',title:'A1. Complete the forms',intro:'One form is given in blue. Write the two missing forms.',tip:'All these are Group D verbs (three different forms). Look for the patterns i – a – u, -ew – -own, -o- – -en.',qs:a1},
+{part:'qa',id:'a2',title:'A2. Choose the correct answer',intro:'Tap the right answer.',qs:[
+mc('Past simple of <b>eat</b>',['eated','ate','eaten'],1,'Only three letters.','eat – ate – eaten'),
+mc('Past participle of <b>wear</b>',['wore','weared','worn'],2,'It rhymes with "torn".','wear – wore – worn'),
+mc('Past participle of <b>become</b>',['became','become','becomed'],1,'Group C: the 3rd column looks like the 1st.','become – became – become'),
+mc('Past simple of <b>come</b>',['come','came','comed'],1,'Change one vowel.','come – came – come'),
+mc('Past participle of <b>run</b>',['ran','run','runned'],1,'Same group as come and become.','run – ran – run'),
+mc('Past simple of <b>cut</b>',['cutted','cut','cat'],1,'Group A: nothing changes.','cut – cut – cut'),
+mc('Yesterday he ___ the ball very hard.',['hitted','hat','hit'],2,'Group A.','hit – hit – hit'),
+mc('I have ___ my knee.',['hurt','hurted','hort'],0,'Group A.','hurt – hurt – hurt'),
+mc('She ___ the book on the table an hour ago.',['putted','put','pat'],1,'Group A.','put – put – put'),
+mc('<i>I read a great book last week.</i> Here <b>read</b> sounds like:',['"reed"','"red"','"raid"'],1,'Think of a colour.','The past forms of read sound like the colour red.'),
+mc('Past simple of <b>bring</b>',['brang','bought','brought'],2,'It has an R, like bRing.','bring – brought – brought'),
+mc('Past simple of <b>buy</b>',['bought','brought','buyed'],0,'No R, like bUy.','buy – bought – bought'),
+mc('Past simple of <b>think</b>',['taught','thought','thinked'],1,'Starts with th-, like think.','think – thought – thought'),
+mc('Past participle of <b>teach</b>',['teached','thought','taught'],2,'Starts with t-, like teach.','teach – taught – taught'),
+mc('Past simple of <b>catch</b>',['catched','caught','cought'],1,'-aught, like taught.','catch – caught – caught')]},
+{part:'qa',id:'a3',title:'A3. Write the past simple',intro:'Write the verb in the past simple.',tip:'All Group B verbs: past simple = past participle. Many end in -t or -d.',qs:[
+sent('They ___ (build) a new school in our town last year.','build','built'),
+sent('I ___ (feed) the cat this morning.','feed','fed'),
+sent('She ___ (feel) very tired after the match.','feel','felt'),
+sent('We ___ (find) a wallet in the park.','find','found'),
+sent('He ___ (get) a new bike for his birthday.','get','got'),
+sent('We ___ (have) pizza for dinner on Friday.','have','had'),
+sent('I ___ (hear) a strange noise last night.','hear','heard'),
+sent('She ___ (keep) all her old toys in a box.','keep','kept'),
+sent('The teacher ___ (lead) the children to the museum.','lead','led'),
+sent('They ___ (leave) the house at 8 o\'clock.','leave','left'),
+sent('My friend ___ (lend) me his pencil.','lend','lent'),
+sent('Our team ___ (lose) the game on Sunday.','lose','lost'),
+sent('Mum ___ (make) a chocolate cake.','make','made'),
+sent('I ___ (meet) my cousin at the cinema.','meet','met'),
+sent('Dad ___ (pay) for the tickets.','pay','paid')]},
+{part:'qa',id:'a4',title:'A4. Find the mistake',intro:'The crossed-out verb is wrong. Write the correct form.',tip:'None of these verbs takes -ed. Look in Group B.',qs:[
+['She <s>sayed</s> hello to everyone.','say','said'],['They <s>selled</s> their old car last month.','sell','sold'],['The sun <s>shined</s> all day yesterday.','shine','shone'],['I have <s>sitted</s> here for an hour.','sit','sat'],['The baby <s>sleeped</s> for ten hours.','sleep','slept'],['We have <s>spended</s> all our pocket money.','spend','spent'],['He <s>standed</s> in the rain for ages.','stand','stood'],['Grandma <s>telled</s> us a funny story.','tell','told'],['Have you <s>understanded</s> the lesson?','understand','understood'],['Our class <s>winned</s> the competition.','win','won']].map(([s,v,a])=>tx(s+' → '+S,[a],pat[v],`${v} – ${a} – ${a}`))},
+{part:'qb',id:'b1',title:'B1. have or has?',intro:'Tap the right word.',tip:'has = he, she, it, or one person/thing. have = I, you, we, they.',qs:[
+['I ___ finished my homework.',0],['She ___ lost her keys.',1],['We ___ never been to Spain.',0],['My brother ___ broken his arm.',1],['They ___ just arrived.',0],['The dog ___ eaten all its food.',1],['You ___ grown so much!',0],['It ___ stopped raining.',1]].map(([p,c])=>mc(p,['have','has'],c,'Who is the subject? One person or thing (he/she/it) → has.',c?'he / she / it → has':'I / you / we / they → have'))},
+{part:'qb',id:'b2',title:'B2. Put the verb in the Present Perfect',intro:'Write have/has + past participle.',tip:'Check the subject first (have or has?), then find the 3rd column.',qs:[
+['I ___ (see) this film three times.','have seen','see'],['She ___ (write) a letter to her grandma.','has written','write'],['We ___ (buy) a new car.','have bought','buy'],['He ___ (forget) his password.','has forgotten','forget'],['They ___ (fly) to London.','have flown','fly'],['My sister ___ (drink) all the milk!','has drunk','drink'],['I ___ (choose) my birthday present.','have chosen','choose'],['Tom ___ (swim) in the sea every summer since he was five.','has swum','swim'],['We ___ (speak) to the teacher about the trip.','have spoken','speak'],['Listen! The bell ___ (ring).','has rung','ring']].map(([p,a,v])=>tx(p.replace('___',S),[[a,a.replace(/^has /,"'s ").replace(/^have /,"'ve ")]],`${a.split(' ')[0]} + 3rd column of ${v}. ${pat[v]}.`,a))},
+{part:'qb',id:'b3',title:'B3. Make negatives and questions',intro:'Rewrite the sentence.',tip:'Negative: haven\'t / hasn\'t + 3rd column. Question: Have / Has + subject + 3rd column + ?',qs:[
+['She has done her homework. <i>(negative)</i>',["She hasn't done her homework."],'Put n\'t after has.'],['They have taken the bus. <i>(question)</i>',['Have they taken the bus?'],'Start with Have.'],['I have read this book. <i>(negative)</i>',["I haven't read this book."],'Put n\'t after have.'],['He has driven a car. <i>(question with ever)</i>',['Has he ever driven a car?'],'Has + he + ever + driven...'],['We have met the new teacher. <i>(question)</i>',['Have we met the new teacher?'],'Start with Have.'],['You have won a prize. <i>(negative)</i>',["You haven't won a prize."],'Put n\'t after have.']].map(([p,a,h])=>tx(p+'<br>'+S,[a],h,a[0]))},
+{part:'qb',id:'b4',title:'B4. for or since?',intro:'Tap the right word.',tip:'for + how long (a period). since + when it started (a point in time).',qs:[
+['___ two weeks',0],['___ Monday',1],['___ 2015',1],['___ three hours',0],['___ my birthday',1],['___ a long time',0],['___ 9 o\'clock',1],['___ ten minutes',0]].map(([p,c])=>mc(p,['for','since'],c,'Is it a length of time, or a starting point?',c?'since + a starting point':'for + a period of time'))},
+{part:'qb',id:'b5',title:'B5. ever, never, just, already or yet?',intro:'Tap the right word.',tip:'ever = questions; never = not at any time; just = a moment ago; already = sooner than expected; yet = at the END of negatives and questions.',qs:[
+['Have you ___ ridden a horse?',0,'A question about life experience.'],['I have ___ eaten snails, and I don\'t want to try them!',1,'Not at any time.'],['Hurry up! The film has ___ started.',2,'A moment ago.'],['Have you finished your homework ___?',4,'The word is at the END of a question.'],['I don\'t need to go shopping. I have ___ bought the food.',3,'Sooner than expected.'],['Shh! The baby hasn\'t woken up ___.',4,'The word is at the END of a negative.'],['We have ___ been to Japan. It\'s our dream!',1,'They want to go, so they haven\'t been.'],['He has ___ left. You can still catch him at the bus stop.',2,'A moment ago.']].map(([p,c,h])=>{const o=['ever','never','just','already','yet'];return mc(p,o,c,h,`Answer: ${o[c]}`)})},
+{part:'qb',id:'b6',title:'B6. Present Perfect or Past Simple?',intro:'Write the correct form.',tip:'Look for a finished time (yesterday, ago, in 2023, last week). If you see one, use the Past Simple.',qs:[
+tx('I '+S+' (lose) my phone yesterday.',['lost'],'"yesterday" = finished time.','lost (yesterday → Past Simple)'),
+tx('I '+S+' (lose) my phone. Can you help me find it?',[['have lost',"'ve lost"]],'The result is now: I can\'t find it.','have lost (result now)'),
+tx(S+' you ever '+S+' (be) to Paris?',['have','been'],'A life-experience question with ever.','Have you ever been (life experience)'),
+tx('We '+S+' (go) to Paris in 2023.',['went'],'"in 2023" = finished time.','went (in 2023 → Past Simple)'),
+tx('She '+S+' (not finish) her project yet.',[["hasn't finished",'has not finished']],'"yet" + negative.','hasn\'t finished'),
+tx('My grandpa '+S+' (teach) maths for 30 years. He retired in 2015.',['taught'],'He doesn\'t teach any more: it is finished.','taught (finished)'),
+tx('They '+S+' (know) each other since they were children.',[['have known',"'ve known"]],'"since": it continues now.','have known (since → still true)'),
+tx('Two days ago my dad '+S+' (break) his glasses.',['broke'],'"ago" = finished time.','broke (ago → Past Simple)')]}
+,{part:'qc',id:'c1',title:'C1. Find the mistake and write the sentence correctly',intro:'Each sentence has one mistake. Write the whole sentence correctly.',tip:'Check: have/has? 3rd column after have/has? A finished time (yesterday, last...) needs the Past Simple. did + 1st column.',qs:[
+tx('I\'ve never <u>ate</u> sushi before.<br>'+S,[["I've never eaten sushi before."]],'After have/has use the 3rd column: eat – ate – eaten.','I\'ve never eaten sushi before.'),
+tx('When you were small, did you <u>liked</u> carrots?<br>'+S,[['When you were small, did you like carrots?']],'did + 1st column.','When you were small, did you like carrots?'),
+tx('<u>Has</u> they ever been to Rhodes?<br>'+S,[['Have they ever been to Rhodes?']],'they → have.','Have they ever been to Rhodes?'),
+tx('She has lived in Athens <u>since</u> five years.<br>'+S,[['She has lived in Athens for five years.']],'Five years is a period of time.','She has lived in Athens for five years.'),
+tx('We have <u>went</u> to the zoo many times.<br>'+S,[['We have been to the zoo many times.','We have gone to the zoo many times.']],'go – went – gone. For visits we often say been.','We have been to the zoo many times.'),
+tx('What <u>have you done</u> last weekend?<br>'+S,[['What did you do last weekend?']],'"last weekend" is a finished time.','What did you do last weekend?'),
+tx('My dad has <u>buyed</u> a new car.<br>'+S,[['My dad has bought a new car.']],'buy – bought – bought.','My dad has bought a new car.'),
+tx('I didn\'t <u>saw</u> the match yesterday.<br>'+S,[["I didn't see the match yesterday."]],'did / didn\'t + 1st column.','I didn\'t see the match yesterday.')]},
+{part:'qc',id:'c2',title:'C2. Find the extra word',intro:'Each sentence has one word too many. Write the extra word.',tip:'Read the sentence without each word. Which one is not needed?',qs:[
+['She has just finished her homework yet.','yet','just and yet together? yet goes only in negatives and questions.'],
+['Have you did ever seen a dolphin?','did','Have + you + ever + 3rd column. No did.'],
+['My brother he has broken his phone.','he','The subject is already "my brother".'],
+['When since did you start school?','since','When...? is a Past Simple question.'],
+['They have been lived here for ten years.','been','have + lived. Nothing in between.'],
+['I have already have finished my project.','have','have appears twice.'],
+['We went to the beach last summer ago.','ago','last summer, or ... ago. Not both.'],
+['Has the film it started yet?','it','The subject is already "the film".']].map(([p,a,h])=>tx(p+' → '+S,[a],h,'Extra word: '+a))},
+{part:'qc',id:'c3',title:'C3. Choose the correct answer',intro:'Tap a, b or c.',tip:'Look for time words: ever, yet, since, last night...',qs:[
+mc('My grandparents have ___ to London twice.',['went','been','go'],1,'have + 3rd column. For visits: been.','have been'),
+mc('___ you see the football match last night?',['Have','Did','Were'],1,'"last night" = finished time.','Did you see...? (Past Simple)'),
+mc('I haven\'t finished my homework ___.',['already','just','yet'],2,'Negative sentence, word at the end.','yet'),
+mc('She ___ her leg, so she can\'t play today.',['has broken','have broken','has broke'],0,'she → has + 3rd column.','has broken'),
+mc('How long ___ you known your best friend?',['did','have','has'],1,'How long + Present Perfect. you → have.','How long have you known...?'),
+mc('Last Sunday we ___ pancakes.',['have made','made','make'],1,'"Last Sunday" = finished time.','made (Past Simple)'),
+mc('Have you ___ been on a plane?',['ever','yet','since'],0,'A question about experience.','ever'),
+mc('He has lived here ___ 2018.',['for','since','ago'],1,'2018 is a starting point.','since')]},
+{part:'qc',id:'c4',title:'C4. Choose the correct word',intro:'Tap the right word.',qs:[
+mc('I\'ve known Maria ___ three years.',['for','since'],0,'three years = a period.','for'),
+mc('We visited our cousins ___ month.',['last','since'],0,'Past Simple with a finished time.','last month'),
+mc('They have ___ arrived. They\'re taking off their coats.',['just','yet'],0,'A moment ago, positive sentence.','just'),
+mc('I saw that film two days ___.',['ago','since'],0,'Past Simple + ... ago.','two days ago'),
+mc('I have ___ been to Paris. I\'d love to go!',['never','ever'],0,'She wants to go, so she hasn\'t been.','never'),
+mc('My phone hasn\'t worked ___ Monday.',['since','for'],0,'Monday = a starting point.','since'),
+mc('She has ___ loved animals.',['always','already'],0,'All her life.','always'),
+mc('___ to the park yesterday?',['Did you go','Have you gone'],0,'"yesterday" = finished time.','Did you go (Past Simple)')]},
+{part:'qc',id:'c5',title:'C5. Complete the sentences',intro:'Write the correct form of the verb: Past Simple or Present Perfect.',tip:'Since / for / this week / ever → Present Perfect. Last ..., ago, when I was... → Past Simple.',qs:[
+tx('Since 2022, I '+S+' (learn) English at a language school.',[['have learnt','have learned']],'"Since" → Present Perfect.','have learnt / have learned'),
+tx('Last year, I '+S+' (go) to Crete with my family.',['went'],'"Last year" → Past Simple.','went'),
+tx('I '+S+' (have) my dog for two years.',[['have had']],'Still true now + for → Present Perfect.','have had'),
+tx('When I was six, I '+S+' (break) my arm.',['broke'],'"When I was six" → Past Simple.','broke'),
+tx('Last weekend, I '+S+' (meet) my cousins, but since then I '+S+' (not see) them.',['met',["haven't seen",'have not seen']],'First part: finished time. Second part: since then → Present Perfect.','met / haven\'t seen'),
+tx('Last year, I '+S+' (start) playing football, and since then I '+S+' (love) it.',['started',['have loved']],'Last year → Past Simple. since then → Present Perfect.','started / have loved'),
+tx('This week, I '+S+' (read) two books.',[['have read']],'"This week" is not finished yet.','have read'),
+tx('Two days ago, we '+S+' (buy) a new TV.',['bought'],'"ago" → Past Simple.','bought')]},
+{part:'qc',id:'c6',title:'C6. Why the Present Perfect?',intro:'Why do we use this tense here? Tap the reason.',tip:'Experience = at any time in your life. Result now = we see the result today. Until now = it started in the past and is still true (for/since).',qs:[
+['I have never ridden a camel.',0],['Oh no! I have lost my ticket.',1],['We have lived in this house since 2019.',2],['I visited Crete last summer.',3],['Have you ever met a famous person?',0],['Look! Someone has broken the window.',1],['She has played the piano for six years.',2],['My dad cooked dinner yesterday.',3]].map(([p,c])=>{const o=['Life experience','Result now','From the past until now','Finished time → Past Simple'];return mc(p,o,c,'Look for ever/never, for/since, or a finished time word.',o[c])})},
+{part:'qc',id:'c7',title:'C7. Put the words in order',intro:'Write the sentence.',tip:'Positive: subject + have/has + (just/already/never) + 3rd column. Question: Have/Has + subject + (ever) + 3rd column? yet goes at the end.',qs:[
+['ever / you / have / a snake / seen / ?','Have you ever seen a snake?'],['just / has / the bus / left','The bus has just left.'],['finished / I / yet / haven\'t / my book',"I haven't finished my book yet."],['lived / for / they / have / here / ten years','They have lived here for ten years.'],['never / she / been / has / to Spain','She has never been to Spain.'],['already / we / eaten / have / lunch','We have already eaten lunch.']].map(([p,a])=>tx('<i>'+p+'</i><br>'+S,[a],'Start with the subject (or Have/Has for a question).',a))},
+{part:'qc',id:'c8',title:'C8. Make the questions',intro:'Write the question. Past Simple or Present Perfect?',tip:'When / What... last... / Where... last... → did. How long / ever / this week, this month → have/has.',qs:[
+['When / you / start / school?','When did you start school?'],['How long / you / live / in your house?','How long have you lived in your house?'],['you / ever / be / to another country?','Have you ever been to another country?'],['What / you / do / last Saturday?','What did you do last Saturday?'],['What books / you / read / this month?','What books have you read this month?'],['Where / you / go / last summer?','Where did you go last summer?']].map(([p,a])=>tx('<i>'+p+'</i><br>'+S,[a],a.startsWith('How')||a.includes('ever')||a.includes('this')?'Present Perfect: Have/has + you + 3rd column.':'Past Simple: did + you + 1st column.',a))}
+
+];
+
+const ALL=[];
+const KEY='e-eng-irregular-v1';let st={};try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){st={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const norm=s=>String(s).toLowerCase().replace(/[’‘`]/g,"'").replace(/\b(has|have|did|do|does|is|are|was|were)n't\b/g,'$1 not').replace(/(\w)'ve\b/g,'$1 have').replace(/\b(he|she|it|what|who|that)'s\b/g,'$1 has').replace(/\s*\/\s*/g,'/').replace(/[.?!,;]/g,'').replace(/\s+/g,' ').trim();
+
+const qHTML=(q,id,n)=>{
+  let p;
+  if(q.t==='txt'){const parts=q.p.split(S);const wide=q.a[0][0].length>16;p=parts.map((x,i)=>x+(i<parts.length-1?`<input id="${id}-${i}" data-s="${i}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="answer ${i+1}"${wide?' class="w"':''}>`:'')).join('')}
+  else p=q.p.replace(S,'_____');
+  return `<div class="q" id="${id}"><div class="qn">${n}</div><div><div class="qp">${p}</div>${q.t==='mc'?`<div class="opts">${q.o.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o)}</button>`).join('')}</div>`:''}<div class="acts">${q.t==='txt'?'<button class="chk">Check</button>':''}<button class="hintb" aria-expanded="false">Hint</button></div><div class="hint" hidden>${q.h}</div><div class="fb" hidden></div></div></div>`;
+};
+
+for(const s of SECTIONS){
+  const el=document.getElementById(s.part);
+  el.insertAdjacentHTML('beforeend',`<div class="sec" id="${s.id}"><h3>${s.title}</h3><p class="intro">${s.intro}</p>${s.tip?`<div class="tip"><b>Tip:</b> ${s.tip}</div>`:''}${s.qs.map((q,i)=>{const id=`${s.id}-${i+1}`;ALL.push({id,q,sec:s.id,part:s.part});return qHTML(q,id,i+1)}).join('')}<button class="reset" data-sec="${s.id}">Start ${s.title.split('.')[0]} again</button></div>`);
+}
+const byId=Object.fromEntries(ALL.map(x=>[x.id,x]));
+
+const show=(id)=>{
+  const {q}=byId[id];const r=st[id];const box=document.getElementById(id);const fb=box.querySelector('.fb');
+  box.classList.remove('ok','no');fb.hidden=true;
+  if(q.t==='mc'){box.querySelectorAll('.opt').forEach(b=>{b.className='opt';b.disabled=false});}
+  if(!r)return;
+  box.classList.add(r.ok?'ok':'no');
+  if(q.t==='mc'){box.querySelectorAll('.opt').forEach((b,i)=>{b.disabled=true;if(i===r.v)b.classList.add(r.ok?'pick-ok':'pick-no');else if(i===q.c)b.classList.add('show-ok')});}
+  else{box.querySelectorAll('input').forEach((inp,i)=>{inp.value=r.v[i]||''});}
+  fb.innerHTML=r.ok?`Well done! <em>${q.e}</em>`:`Not quite. Correct answer: <em>${q.e}</em>`;fb.hidden=false;
+};
+
+const score=()=>{
+  const ok=ALL.filter(x=>st[x.id]?.ok).length,ans=ALL.filter(x=>st[x.id]).length;
+  document.getElementById('pct').textContent=ok;document.getElementById('tot').textContent=`correct of ${ALL.length}`;
+  document.getElementById('navsc').textContent=`${ok} / ${ALL.length}`;
+  document.getElementById('arc').setAttribute('stroke-dashoffset',(314.16*(1-ok/ALL.length)).toFixed(1));
+  document.getElementById('bars').innerHTML=[['qa','Part A: Irregular verbs'],['qb','Part B: Present Perfect'],['qc','Part C: Unit 5 practice']].map(([p,l])=>{const qs=ALL.filter(x=>x.part===p);const k=qs.filter(x=>st[x.id]?.ok).length;return `<div class="bar">${l}: ${k} / ${qs.length}<i><s style="width:${(100*k/qs.length).toFixed(1)}%"></s></i></div>`}).join('');
+  const d=document.getElementById('done');
+  if(ans===ALL.length){const pc=Math.round(100*ok/ALL.length);d.innerHTML=`<b style="font-size:22px;color:var(--ink)">Final score: ${ok} / ${ALL.length} (${pc}%)</b><br>${pc>=85?'Excellent work!':pc>=70?'Very good! Look again at the red ones.':pc>=55?'Good. Read the theory for the groups you missed and try again.':'Keep going! Read the theory and try the red ones again.'}`}
+  else d.textContent=`${ans} of ${ALL.length} answered. Finish them all to see your final score.`;
+};
+
+const checkTxt=id=>{
+  const {q}=byId[id];const box=document.getElementById(id);const v=[...box.querySelectorAll('input')].map(i=>i.value);
+  if(v.every(x=>!x.trim())){box.querySelector('input').focus();return}
+  const ok=q.a.every((alts,i)=>alts.some(a=>norm(a)===norm(v[i]||'')));
+  st[id]={v,ok};save();show(id);score();
+};
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const box=b.closest('.q');
+  if(b.classList.contains('hintb')){const h=box.querySelector('.hint');h.hidden=!h.hidden;b.setAttribute('aria-expanded',String(!h.hidden));return}
+  if(b.classList.contains('chk')){checkTxt(box.id);return}
+  if(b.classList.contains('opt')){const id=box.id;if(st[id])return;const i=+b.dataset.i;st[id]={v:i,ok:i===byId[id].q.c};save();show(id);score();return}
+  if(b.classList.contains('reset')){for(const x of ALL.filter(x=>x.sec===b.dataset.sec)){delete st[x.id];const bx=document.getElementById(x.id);bx.querySelectorAll('input').forEach(i=>i.value='');show(x.id)}save();score();document.getElementById(b.dataset.sec).scrollIntoView();}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.q input')){e.preventDefault();const box=e.target.closest('.q');const ins=[...box.querySelectorAll('input')];const i=ins.indexOf(e.target);if(i<ins.length-1)ins[i+1].focus();else checkTxt(box.id)}});
+document.addEventListener('input',e=>{if(e.target.matches('.q input')){const id=e.target.closest('.q').id;if(st[id]){delete st[id];save();const box=document.getElementById(id);box.classList.remove('ok','no');box.querySelector('.fb').hidden=true;score()}}});
+
+ALL.forEach(x=>show(x.id));score();
+}
+</script>
+</body>
+</html>

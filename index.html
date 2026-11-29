@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Κουίζ Ε΄ Δημοτικού</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700&display=swap">
+<style>
+/* VOICE: cheerful, simple, for a 10-year-old
+   IDEA: a school timetable board — one coloured card per subject
+   PICTURE: the card grid itself, at the top
+   COLOUR and TYPE: paper white, ink blue, margin red; Fredoka titles, Nunito body
+   LAYOUT: title, then cards grouped by subject, one column on phones */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf5,#12161d);--card:light-dark(#fff,#1a2029);--ink:light-dark(#1b2433,#e8ecf2);--mute:light-dark(#5d6878,#9aa6b6);--line:light-dark(#dfe5ee,#2a3340);--red:light-dark(#d8414a,#ff7a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif}
+.wrap{max-width:820px;margin:0 auto;padding:clamp(24px,5vw,56px) max(4vw,16px)}
+h1,h2{font-family:Fredoka,sans-serif;font-weight:600;line-height:1.1;margin:0}
+h1{font-size:clamp(34px,7vw,50px)}h2{font-size:24px;margin:30px 0 12px}
+.sub{color:var(--mute);margin:8px 0 0}
+header{border-inline-start:6px solid var(--red);padding-inline-start:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+a.q{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;border-top:8px solid var(--c);min-height:120px}
+a.q:hover,a.q:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+a.q b{font-family:Fredoka,sans-serif;font-size:21px;display:block;line-height:1.2}
+a.q span{color:var(--mute);font-size:15px;display:block;margin-top:6px}
+a.q small{display:block;margin-top:10px;font-weight:700;color:var(--c)}
+.empty{color:var(--mute)}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header><h1>Κουίζ Ε΄ Δημοτικού</h1><p class="sub">Διάλεξε ένα κουίζ και ξεκίνα!</p></header>
+<div id="list"></div>
+</main>
+<script>
+{
+// Για νέο κουίζ: πρόσθεσε μία γραμμή εδώ (το πιο πρόσφατο πρώτο).
+const QUIZZES=[
+{subject:'Αγγλικά',file:'english-irregular-verbs.html',title:'Irregular Verbs & Present Perfect',desc:'65 ανώμαλα ρήματα (σελ. 164), Present Perfect και ασκήσεις Unit 5',n:173,date:'29/11/2026'}
+];
+const COLORS={'Αγγλικά':'#1f5fbf','Μαθηματικά':'#178a4f','Γλώσσα':'#d8414a','Ιστορία':'#b7791f','Γεωγραφία':'#0f8a8a','Φυσικά':'#7a4fc9'};
+const subs=[...new Set(QUIZZES.map(q=>q.subject))];
+document.getElementById('list').innerHTML=QUIZZES.length?subs.map(s=>`<h2>${s}</h2><div class="grid">${QUIZZES.filter(q=>q.subject===s).map(q=>`<a class="q" style="--c:${COLORS[s]||'#1f5fbf'}" href="${q.file}"><b>${q.title}</b><span>${q.desc}</span><small>${q.n} ερωτήσεις · ${q.date}</small></a>`).join('')}</div>`).join(''):'<p class="empty">Δεν υπάρχουν κουίζ ακόμα.</p>';
+}
+</script>
+</body>
+</html>
