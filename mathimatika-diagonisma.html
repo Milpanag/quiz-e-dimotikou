@@ -3,134 +3,211 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Διαγώνισμα Μαθηματικών Ε΄</title>
+<title>Αεροπορική Ακαδημία Μαθηματικών</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-/* VOICE: friendly, clear school worksheet — calm, encouraging, never childish
-   IDEA: the printed φυλλάδιο of the screenshots, made alive: navy rules, pale-blue exercise bars
-   PICTURE: the test itself, with a live score meter in the header band
-   COLOUR and TYPE: school navy + pale blue bars + coral for mistakes, green for correct; Commissioner
-   LAYOUT: sticky score bar, tabs Διαγώνισμα / Θεωρία, one column of exercise cards */
+/* VOICE: an air-force academy game for a 10-year-old: brave, clear, rewarding, never babyish
+   IDEA: a squadron's flight board — hangar of pilots, mission map over the Aegean, debrief with medals and promotions
+   PICTURE: hand-drawn top-down aircraft (F-16, Mirage, Phantom, Canadair, T-6, helicopter) over sea and islands
+   COLOUR and TYPE: deep sky blue fields, Aegean turquoise, signal orange accent, medal gold; Commissioner 800/900
+   LAYOUT: hangar (pilot cards + leaderboard) → map (6 missions) → one question at a time → debrief */
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0e1622);--ink:light-dark(#16202c,#e6edf5);--mute:light-dark(#5a6878,#9fb0c2);
---navy:light-dark(#0f4c81,#7db8ec);--navyd:#0b3a63;--bar:light-dark(#e3eef9,#16283d);--card:light-dark(#ffffff,#132031);
---line:light-dark(#d5dfea,#2a3d54);--ok:light-dark(#1d7a46,#5fd08f);--okbg:light-dark(#e7f6ec,#123222);
---bad:light-dark(#c8432b,#ff8a72);--badbg:light-dark(#fdecea,#3a1d18);--part:light-dark(#b26b00,#ffc062);--partbg:light-dark(#fff4e0,#33260f)}
+--bg:light-dark(#f3f7fb,#0a1320);--ink:light-dark(#122033,#e7eef7);--mute:light-dark(#566a80,#9db0c5);
+--sky:#0d2f57;--sky2:#1d5f9e;--sea:#1b8fb0;--acc:#ff7a2f;--gold:#e3b32a;--silver:#aeb8c3;--bronze:#c47a3d;
+--card:light-dark(#ffffff,#122236);--line:light-dark(#d4dfeb,#26405c);--bar:light-dark(#e3eef9,#183050);
+--ok:light-dark(#1d7a46,#5fd08f);--okbg:light-dark(#e7f6ec,#123222);--bad:light-dark(#c8432b,#ff8a72);--badbg:light-dark(#fdecea,#3a1d18);--part:light-dark(#a86400,#ffc062);--partbg:light-dark(#fff4e0,#33260f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Commissioner,"Noto Sans",system-ui,sans-serif;overflow-x:clip}
-html{scroll-padding-top:150px}
 button{font:inherit;cursor:pointer}
-.top{background:var(--navyd);color:#fff;padding:22px max(5vw,16px) 18px}
-.top .row{max-width:900px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:end;justify-content:space-between}
-.top small{opacity:.8;font-size:14px}
-h1{font-size:clamp(26px,4.5vw,40px);line-height:1.08;margin:4px 0 0;text-wrap:balance}
-.score{text-align:right}
-.score b{font-size:clamp(34px,6vw,52px);line-height:1;font-weight:800}
-.score span{opacity:.8}
-.sticky{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:3px solid var(--ink)}
-.sticky .in{max-width:900px;margin:auto;padding:10px max(5vw,16px) 10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.tabs{display:flex;gap:6px}
-.tab{border:2px solid var(--navy);background:transparent;color:var(--navy);border-radius:999px;padding:8px 18px;min-height:44px;font-weight:600}
-.tab[aria-selected=true]{background:var(--navy);color:var(--bg)}
-.meter{flex:1 1 200px;display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mute)}
-.track{height:10px;border-radius:99px;background:var(--bar);overflow:hidden;display:flex}
-.track i{display:block;height:100%;transition:width .4s}
-.track .g{background:var(--ok)}.track .r{background:var(--bad)}
-.go{background:var(--navy);color:var(--bg);border:0;border-radius:10px;padding:10px 18px;min-height:44px;font-weight:700}
-main{max-width:900px;margin:auto;padding:18px max(5vw,16px) 80px}
-.unit{margin:34px 0 10px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:3px solid var(--ink);padding-bottom:6px}
-.unit h2{font-size:24px;margin:0;line-height:1.15}
-.unit span{color:var(--mute);white-space:nowrap;font-size:15px}
-.q{border:1px solid var(--line);border-radius:14px;background:var(--card);margin:16px 0;overflow:hidden}
+.hide{display:none!important}
+.wrap{max-width:1040px;margin:auto;padding:0 max(4vw,14px)}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0}
+.sky{background:linear-gradient(180deg,var(--sky),var(--sky2));color:#fff;position:relative;overflow:hidden}
+.sky .cl{position:absolute;background:#ffffff26;border-radius:999px;filter:blur(1px)}
+.hero{padding:34px 0 30px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:center}
+.hero h1{font-size:clamp(30px,5vw,50px);font-weight:900}
+.hero p{font-size:17px;opacity:.9;max-width:34em}
+.kick{font-weight:700;color:#9fd3ff;font-size:14px}
+.heroPlane{position:relative;height:clamp(180px,26vw,280px)}
+.heroPlane svg{position:absolute;width:62%;left:20%;top:4%;transform:rotate(58deg);filter:drop-shadow(18px 22px 0 #00000040);animation:fly 6s ease-in-out infinite}
+.heroPlane .tag{position:absolute;right:2%;bottom:6%;background:#ffffff1f;border:1px solid #ffffff40;border-radius:12px;padding:6px 12px;font-size:14px}
+.trail{position:absolute;left:-10%;top:58%;width:60%;height:4px;background:linear-gradient(90deg,transparent,#ffffffa0);transform:rotate(-32deg);border-radius:4px}
+@keyframes fly{50%{transform:rotate(58deg) translate(6px,-10px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin{transform-origin:50px 40px;animation:spin .5s linear infinite}
+@media(prefers-reduced-motion:reduce){.heroPlane svg,.spin,.tplane{animation:none!important;transition:none!important}}
+section.band{padding:26px 0 40px}
+.sec{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;border-bottom:3px solid var(--ink);padding-bottom:6px;margin:22px 0 14px}
+.sec h2{font-size:24px}.sec span{color:var(--mute);font-size:15px}
+.pilots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pc{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px;text-align:left;color:var(--ink);display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;align-items:center;min-height:120px;transition:transform .15s,border-color .15s}
+.pc:hover{transform:translateY(-3px);border-color:var(--acc)}
+.pc .pv{background:linear-gradient(160deg,#2a6db0,#0d2f57);border-radius:12px;aspect-ratio:1;display:grid;place-items:center;padding:6px}
+.pc .pv svg{width:100%;transform:rotate(35deg)}
+.pc b{font-size:20px;display:block}
+.pc .cs{color:var(--acc);font-weight:700;font-size:14px}
+.pc .mt{font-size:14px;color:var(--mute)}
+.pc.f16{border-color:var(--gold);box-shadow:0 0 0 3px #e3b32a33}
+.star{background:var(--gold);color:#3a2800;font-size:12px;font-weight:800;border-radius:6px;padding:1px 7px;margin-left:6px;vertical-align:middle}
+table{border-collapse:collapse;width:100%;background:var(--card);border-radius:12px;overflow:hidden}
+td,th{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+thead th{background:var(--sky);color:#fff;font-weight:700;font-size:14px}
+td.r,th.r{text-align:right;white-space:nowrap}
+.pos{font-weight:900;font-size:20px;color:var(--sky2)}
+tr.me td{background:var(--bar)}
+.mini{width:30px;vertical-align:middle;transform:rotate(45deg)}
+/* map view */
+.mhead{padding:18px 0 16px;display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;justify-content:space-between}
+.who{display:flex;gap:14px;align-items:center}
+.who .pv{width:74px;height:74px;background:#ffffff1a;border-radius:14px;display:grid;place-items:center}
+.who .pv svg{width:62px;transform:rotate(35deg)}
+.who h2{font-size:clamp(24px,4vw,34px);font-weight:900}
+.who small{opacity:.85}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.st{background:#ffffff1a;border:1px solid #ffffff33;border-radius:12px;padding:8px 14px;min-width:110px}
+.st b{font-size:24px;display:block;line-height:1.1}.st small{opacity:.85;font-size:13px}
+.ins{display:inline-flex;gap:3px;vertical-align:middle;margin-right:6px}
+.ins i{width:6px;height:18px;background:var(--gold);border-radius:2px;display:block}
+.ins i.w{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle,#fff6c9 30%,var(--gold) 32%)}
+.xp{margin:0 0 18px}.xp .track{height:12px;background:#ffffff26;border-radius:99px;overflow:hidden}.xp .track i{display:block;height:100%;background:var(--acc);transition:width .6s}
+.xp small{opacity:.9}
+.mapbox{background:linear-gradient(180deg,#bfe4f5,#7cc6e0);border-radius:18px;overflow:hidden;position:relative}
+.mapbox svg{display:block;width:100%;height:auto}
+.mapbox text{font:800 22px Commissioner,sans-serif}
+.tplane{transition:transform .8s ease}
+.missions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.mc{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.mc.lock{opacity:.55}
+.mc h3{font-size:18px}.mc .d{font-size:14px;color:var(--mute);flex:1}
+.mc .row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.btn{background:var(--acc);color:#1b0d00;border:0;border-radius:12px;padding:10px 18px;min-height:44px;font-weight:800}
+.btn:disabled{background:var(--line);color:var(--mute);cursor:default}
+.ghost{background:transparent;border:2px solid currentColor;color:inherit;border-radius:12px;padding:8px 14px;min-height:44px;font-weight:700}
+.medal{width:34px;height:40px;vertical-align:middle}
+.shelf{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.badge{display:flex;gap:8px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:5px 14px 5px 6px;font-size:14px;font-weight:600}
+.badge.off{opacity:.4;filter:grayscale(1)}
+.badge .bi{width:28px;height:28px;border-radius:50%;background:var(--sky2);color:#fff;display:grid;place-items:center;font-weight:900;font-size:13px}
+.badge.on .bi{background:var(--gold);color:#3a2800}
+/* mission */
+.mbar{position:sticky;top:0;z-index:5;background:var(--sky);color:#fff;padding:10px 0}
+.mbar .wrap{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.mbar h2{font-size:18px;flex:1 1 200px}
+.alt{position:relative;height:30px;margin:14px 0 4px;background:var(--bar);border-radius:99px}
+.alt .fill{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,var(--sea),var(--sky2));border-radius:99px;transition:width .6s}
+.alt svg{position:absolute;top:-9px;width:46px;transform:translateX(-50%) rotate(90deg);transition:left .6s}
+.alt .dst{position:absolute;right:8px;top:4px;font-size:13px;font-weight:700;color:var(--mute)}
+.q{border:2px solid var(--line);border-radius:16px;background:var(--card);margin:18px 0;overflow:hidden}
 .q.ok{border-color:var(--ok)}.q.bad{border-color:var(--bad)}.q.part{border-color:var(--part)}
 .qh{background:var(--bar);padding:10px 16px;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
-.qh b{color:var(--navy);font-size:19px}
-.qh .pts{font-size:14px;color:var(--mute);white-space:nowrap}
-.qb{padding:14px 16px 16px}
-.qt{font-size:17px;margin:0 0 10px}
-.pt{margin:12px 0}
-.pl{margin-bottom:6px}
+.qh b{color:var(--sky2);font-size:18px}.qh .pts{font-size:14px;color:var(--mute)}
+.qb{padding:16px}
+.qt{font-size:18px;margin:0 0 10px}
+.pt{margin:12px 0}.pl{margin-bottom:6px}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
-.opt{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 14px;min-height:48px;min-width:56px;display:inline-flex;align-items:center;gap:8px}
-.opt .l{font-weight:800;color:var(--navy)}
-.opt[aria-pressed=true]{border-color:var(--navy);background:var(--bar)}
+.opt{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:8px 14px;min-height:50px;min-width:58px;display:inline-flex;align-items:center;gap:8px}
+.opt .l{font-weight:800;color:var(--sky2)}
+.opt[aria-pressed=true]{border-color:var(--acc);background:var(--bar)}
 .opt.right{border-color:var(--ok);background:var(--okbg)}.opt.wrong{border-color:var(--bad);background:var(--badbg)}
 .opt:disabled{cursor:default}
-input.n{font:inherit;font-size:17px;width:9.5em;padding:8px 10px;min-height:44px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);text-align:center}
-input.s{width:3.6em;padding:4px;min-height:40px}
-input:focus,button:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+input.n{font:inherit;font-size:18px;width:9.5em;padding:8px 10px;min-height:46px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);text-align:center}
+input.s{width:3.6em;padding:4px;min-height:42px}
+input:focus,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .fin{display:inline-flex;flex-direction:column;align-items:center;gap:3px;vertical-align:middle}
 .fin hr{width:100%;border:0;border-top:2px solid var(--ink);margin:0}
 .mix{display:inline-flex;align-items:center;gap:6px}
 .fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.1;margin:0 2px;font-size:.92em}
-.fr>span:first-child{border-bottom:1.6px solid currentColor;padding:0 3px}
-.fr>span{padding:0 2px}
+.fr>span:first-child{border-bottom:1.6px solid currentColor;padding:0 3px}.fr>span{padding:0 2px}
 .acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
-.chk{background:var(--navy);color:var(--bg);border:0;border-radius:10px;padding:8px 18px;min-height:44px;font-weight:700}
-.chk:disabled{opacity:.4;cursor:default}
-.lnk{background:none;border:0;color:var(--navy);text-decoration:underline;padding:8px 4px;min-height:44px}
-.fb{margin-top:12px;border-radius:10px;padding:12px 14px;display:none}
-.fb.show{display:block}
+.lnk{background:none;border:0;color:var(--sky2);text-decoration:underline;padding:8px 4px;min-height:44px}
+.fb{margin-top:12px;border-radius:12px;padding:12px 14px}
 .fb.ok{background:var(--okbg)}.fb.bad{background:var(--badbg)}.fb.part{background:var(--partbg)}
-.fb h4{margin:0 0 6px;font-size:16px}
-.fb ol{margin:6px 0 0;padding-left:1.3em}
-.fb li{margin:3px 0}
+.fb h4{margin:0 0 6px;font-size:16px}.fb ol{margin:6px 0 0;padding-left:1.3em}.fb li{margin:3px 0}
 .mark{font-weight:700}.mark.y{color:var(--ok)}.mark.x{color:var(--bad)}
 /* theory */
 .th{border:1px solid var(--line);border-radius:14px;margin:14px 0;background:var(--card)}
-.th summary{list-style:none;cursor:pointer;padding:12px 16px;background:var(--bar);border-radius:14px;font-weight:700;color:var(--navy);min-height:44px;display:flex;justify-content:space-between;gap:10px}
+.th summary{list-style:none;cursor:pointer;padding:12px 16px;background:var(--bar);border-radius:14px;font-weight:700;color:var(--sky2);min-height:44px;display:flex;justify-content:space-between;gap:10px}
 .th summary::after{content:"+";font-size:20px;line-height:1}
 .th[open] summary{border-radius:14px 14px 0 0}.th[open] summary::after{content:"−"}
-.th .tb{padding:6px 18px 14px}
-.th ul{padding-left:1.2em;margin:8px 0}.th li{margin:4px 0}
-.box{border-left:4px solid var(--navy);background:var(--bar);padding:8px 12px;border-radius:0 8px 8px 0;margin:10px 0}
-table{border-collapse:collapse;margin:8px 0;font-size:15px}
-td,th{border:1px solid var(--line);padding:4px 9px;text-align:center}
-thead th{background:var(--navy);color:var(--bg)}
+.th .tb{padding:6px 18px 14px}.th ul{padding-left:1.2em;margin:8px 0}.th li{margin:4px 0}
+.box{border-left:4px solid var(--sky2);background:var(--bar);padding:8px 12px;border-radius:0 8px 8px 0;margin:10px 0}
+.th table{width:auto}.th td,.th th{text-align:center;border:1px solid var(--line)}
 .scroll{overflow-x:auto}
-.back{display:none;position:fixed;right:16px;bottom:16px;z-index:6;box-shadow:0 4px 16px #0004}
-.back.show{display:block}
-/* results */
-.ov{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:10;padding:16px}
-.ov.show{display:flex}
-.res{background:var(--bg);border-radius:16px;max-width:560px;width:100%;max-height:90vh;overflow:auto;padding:24px}
-.res .big{font-size:clamp(48px,12vw,72px);font-weight:800;color:var(--navy);line-height:1}
-.res h3{margin:6px 0 14px;font-size:22px}
-.ur{margin:10px 0}.ur div{display:flex;justify-content:space-between;font-size:15px}
-.ur .track{height:12px}
-.res .wr{margin:14px 0;padding-left:1.2em}.res .wr li{margin:4px 0}
-.res .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-.ghost{background:transparent;border:2px solid var(--navy);color:var(--navy);border-radius:10px;padding:8px 16px;min-height:44px;font-weight:700}
-.hide{display:none}
+.unit{margin:30px 0 10px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:3px solid var(--ink);padding-bottom:6px}
+.unit h2{font-size:22px}.unit span{color:var(--mute);font-size:15px}
 .note{font-size:14px;color:var(--mute)}
-@media(max-width:600px){.score{text-align:left}.opt{padding:6px 12px}table{font-size:13px}}
-@media(prefers-reduced-motion:reduce){.track i{transition:none}}
+/* debrief */
+.ov{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;z-index:10;padding:14px}
+.ov.show{display:flex}
+.deb{background:var(--bg);border-radius:20px;max-width:520px;width:100%;max-height:92vh;overflow:auto;text-align:center}
+.deb .top{background:linear-gradient(180deg,var(--sky),var(--sky2));color:#fff;padding:22px 20px 18px}
+.deb .big{font-size:clamp(44px,12vw,64px);font-weight:900;line-height:1}
+.deb .in{padding:18px 20px 22px}
+.deb .medal{width:90px;height:106px}
+.promo{background:var(--gold);color:#2b1d00;border-radius:14px;padding:12px;margin:12px 0;font-weight:800;font-size:18px}
+.unl{background:var(--okbg);color:var(--ok);border-radius:14px;padding:10px;margin:10px 0;font-weight:700}
+.deb .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.back{position:fixed;right:16px;bottom:16px;z-index:6;box-shadow:0 4px 16px #0005}
+@media(max-width:820px){.pilots,.missions{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.hero{grid-template-columns:1fr}.heroPlane{order:-1}.pilots,.missions{grid-template-columns:1fr}.hide-s{display:none}td,th{padding:7px 6px;font-size:14px}}
 </style>
 </head>
 <body>
-<a href="./" style="position:fixed;left:12px;bottom:12px;z-index:9999;background:#1f5fbf;color:#fff;font:700 15px/1 system-ui,sans-serif;padding:12px 16px;border-radius:99px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)">← Όλα τα κουίζ</a>
-<header class="top"><div class="row">
-  <div><small>ΜΑΘΗΜΑΤΙΚΑ · Ε΄ ΔΗΜΟΤΙΚΟΥ</small><h1>Επαναληπτικό διαγώνισμα<br>Ενότητες 1–3</h1></div>
-  <div class="score"><b id="sc">0</b><span> / 100</span><br><small id="sc2">Δεν έχει ελεγχθεί καμία άσκηση</small></div>
-</div></header>
-<div class="sticky"><div class="in">
-  <div class="tabs" role="tablist">
-    <button class="tab" role="tab" id="tb-test" aria-selected="true">Διαγώνισμα</button>
-    <button class="tab" role="tab" id="tb-th" aria-selected="false">Θεωρία</button>
+
+<!-- HANGAR -->
+<div id="v-hangar">
+  <div class="sky"><div class="cl" style="width:220px;height:40px;left:8%;top:30px"></div><div class="cl" style="width:160px;height:30px;right:12%;top:140px"></div>
+    <div class="wrap hero">
+      <div><div class="kick">ΜΑΘΗΜΑΤΙΚΑ Ε΄ ΔΗΜΟΤΙΚΟΥ · ΕΝΟΤΗΤΕΣ 1–3</div>
+        <h1>Αεροπορική Ακαδημία Μαθηματικών</h1>
+        <p>Διάλεξε πιλότο και αεροσκάφος. Πέτα 6 αποστολές, κέρδισε μετάλλια, ανέβα στον πίνακα της σμηνοστοιχίας και πάρε προαγωγή μέχρι Ταξίαρχος!</p></div>
+      <div class="heroPlane"><div class="trail"></div><span id="heroSvg"></span><div class="tag">Κώστας «Κεραυνός» · F-16</div></div>
+    </div>
   </div>
-  <div class="meter"><span id="prog">0 από 24 ασκήσεις</span><div class="track"><i class="g" id="mg" style="width:0"></i><i class="r" id="mr" style="width:0"></i></div></div>
-  <button class="go" id="submit">Παράδοση</button>
-</div></div>
+  <section class="band wrap">
+    <div class="sec"><h2>Υπόστεγο: διάλεξε πιλότο</h2><span>Κάθε πιλότος κρατά τη δική του πρόοδο</span></div>
+    <div class="pilots" id="pilots"></div>
+    <div class="sec"><h2>Πίνακας κατάταξης σμηνοστοιχίας</h2><span>Θέσεις με βάση τους πόντους πτήσης (XP)</span></div>
+    <div class="scroll"><table><thead><tr><th>Θέση</th><th>Πιλότος</th><th class="hide-s">Βαθμός</th><th class="r">Μετάλλια</th><th class="r">Διαγώνισμα</th><th class="r">XP</th></tr></thead><tbody id="lb"></tbody></table></div>
+    <p class="note">Πώς κερδίζεις XP: κάθε σωστή μονάδα δίνει 1 XP (σύνολο 100) και κάθε μετάλλιο δίνει μπόνους: χρυσό +5, ασημένιο +3, χάλκινο +1. Η πρόοδος αποθηκεύεται σε αυτή τη συσκευή.</p>
+  </section>
+</div>
 
-<main>
-<section id="v-test">
-  <p class="note">Λύσε κάθε άσκηση και πάτα «Έλεγχος». Κάθε άσκηση ελέγχεται μία φορά και μετά εμφανίζεται η αναλυτική λύση. Οι μονάδες γράφονται δίπλα σε κάθε άσκηση. Αν κολλήσεις, πάτα «Θεωρία».</p>
-  <div id="qs"></div>
-</section>
+<!-- MAP -->
+<div id="v-map" class="hide">
+  <div class="sky"><div class="wrap">
+    <div class="mhead">
+      <div class="who"><div class="pv" id="mPv"></div><div><small id="mRank"></small><h2 id="mName"></h2><small id="mPlane"></small></div></div>
+      <div class="stats"><div class="st"><b id="mScore">0</b><small>διαγώνισμα / 100</small></div><div class="st"><b id="mXp">0</b><small>XP</small></div><div class="st"><b id="mPos">–</b><small>θέση</small></div></div>
+    </div>
+    <div class="xp"><small id="mNext"></small><div class="track"><i id="mXpBar" style="width:0"></i></div></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;padding-bottom:18px"><button class="ghost" id="toHangar">← Υπόστεγο</button><button class="ghost" id="toTheory">Θεωρία</button></div>
+  </div></div>
+  <section class="band wrap">
+    <div class="mapbox" id="map"></div>
+    <div class="missions" id="missions"></div>
+    <div class="sec"><h2>Διακρίσεις</h2><span id="bCount"></span></div>
+    <div class="shelf" id="badges"></div>
+    <p style="margin-top:22px"><button class="ghost" id="reset" style="color:var(--bad)">Μηδενισμός προόδου πιλότου</button></p>
+  </section>
+</div>
 
-<section id="v-th" class="hide">
+<!-- MISSION -->
+<div id="v-mission" class="hide">
+  <div class="mbar"><div class="wrap"><h2 id="qTitle"></h2><span id="qPts"></span><button class="ghost" id="abort">Επιστροφή στη βάση</button></div></div>
+  <div class="wrap">
+    <div class="alt"><div class="fill" id="altFill"></div><span id="altPlane"></span><span class="dst">ΣΤΟΧΟΣ</span></div>
+    <div id="qBox"></div>
+  </div>
+</div>
+
+<!-- THEORY -->
+<div id="v-theory" class="hide">
+  <div class="mbar"><div class="wrap"><h2>Εγχειρίδιο πτήσης · Θεωρία</h2><button class="ghost" id="thBack">← Πίσω</button></div></div>
+  <section class="wrap" style="padding-bottom:60px">
+
   <p class="note">Σύντομες σημειώσεις θεωρίας με βάση τα κεφάλαια 4–21 του σχολικού βιβλίου (<a href="https://ebooks.edu.gr/ebooks/v/html/8547/2282/Mathimatika_E-Dimotikou_html-empl/index.html">Μαθηματικά Ε΄ Δημοτικού, ebooks.edu.gr</a>).</p>
 
   <div class="unit"><h2>Ενότητα 1 · Φυσικοί αριθμοί</h2><span>Κεφ. 3–7</span></div>
@@ -241,18 +318,13 @@ thead th{background:var(--navy);color:var(--bg)}
     <li>Βρίσκω το σύνολο: πολλαπλασιάζω με τον παρονομαστή.</li></ol>
     <div class="box">Τα <span class="fr"><span>2</span><span>5</span></span> είναι 30 € → το <span class="fr"><span>1</span><span>5</span></span> είναι 30 : 2 = 15 € → τα <span class="fr"><span>5</span><span>5</span></span> (όλο) είναι 15 × 5 = 75 €.</div>
   </div></details>
-</section>
-</main>
 
-<button class="go back" id="back">← Πίσω στην άσκηση</button>
+  </section>
+</div>
 
-<div class="ov" id="ov"><div class="res" role="dialog" aria-modal="true" aria-labelledby="rt">
-  <small class="note">Τελικός βαθμός</small>
-  <div class="big"><span id="rs">0</span><small style="font-size:.4em"> / 100</small></div>
-  <h3 id="rt"></h3>
-  <div id="ru"></div>
-  <div id="rw"></div>
-  <div class="row"><button class="go" id="again">Νέα προσπάθεια</button><button class="ghost" id="close">Δες τις λύσεις</button></div>
+<div class="ov" id="ov"><div class="deb" role="dialog" aria-modal="true" aria-labelledby="dT">
+  <div class="top"><small id="dSub"></small><h3 id="dT" style="font-size:24px;margin:4px 0 8px"></h3><div class="big" id="dScore"></div></div>
+  <div class="in" id="dIn"></div>
 </div></div>
 
 <script>
@@ -336,15 +408,104 @@ const Q=[
  p:[{k:'num',a:75,u:'€',pt:4}],
  s:['Το [[1/5]] είναι 45 : 3 = 15 €.','Όλα τα χρήματα ([[5/5]]) είναι 15 × 5 = <b>75 €</b>.','Επαλήθευση: τα [[3/5]] του 75 = 75 : 5 × 3 = 45 € ✓']}
 ];
-const UN={1:'Ενότητα 1 · Φυσικοί αριθμοί',2:'Ενότητα 2 · Πράξεις και διαιρετότητα',3:'Ενότητα 3 · Κλάσματα'};
+const MIS=[
+ {n:'Απογείωση',d:'Αξία θέσης, ανάλυση, στρογγυλοποίηση, σύγκριση',q:[0,1,2,3]},
+ {n:'Πάνω από το Αιγαίο',d:'Προβλήματα, πρόσθεση, αφαίρεση, πολλαπλασιασμός',q:[4,5,6,7]},
+ {n:'Ανεφοδιασμός στον αέρα',d:'Διαίρεση, απαλοιφή μηδενικών, διαιρετότητα, Ε.Κ.Π., Μ.Κ.Δ.',q:[8,9,10,11]},
+ {n:'Μέσα από τα σύννεφα',d:'Πρόβλημα, καταχρηστικά, μεικτοί, κλάσμα ως πηλίκο',q:[12,13,14,15]},
+ {n:'Αερομαχία',d:'Ισοδύναμα, σύγκριση, πρόσθεση και αφαίρεση κλασμάτων',q:[16,17,18,19]},
+ {n:'Προσγείωση στη βάση',d:'Πολλαπλασιασμός, αντίστροφοι, διαίρεση, αναγωγή',q:[20,21,22,23]}];
+const PIL=[
+ {id:'milena',n:'Μιλένα',v:'Μιλένα',cs:'Αθηνά',pl:'canadair',pn:'Canadair πυροσβεστικό',c:'#f2c230'},
+ {id:'tasos',n:'Τάσος',v:'Τάσο',cs:'Αετός',pl:'mirage',pn:'Mirage 2000',c:'#7d95b8'},
+ {id:'spyros',n:'Σπύρος',v:'Σπύρο',cs:'Τυφώνας',pl:'phantom',pn:'F-4 Phantom',c:'#8a9a64'},
+ {id:'andy',n:'Άντυ',v:'Άντυ',cs:'Πήγασος',pl:'t6',pn:'T-6 εκπαιδευτικό',c:'#e85b3a'},
+ {id:'nikolas',n:'Νικόλας',v:'Νικόλα',cs:'Φοίνικας',pl:'heli',pn:'Ελικόπτερο διάσωσης',c:'#2fae9c'},
+ {id:'kostas',n:'Κώστας',v:'Κώστα',cs:'Κεραυνός',pl:'f16',pn:'F-16',c:'#8b98a8'}];
+const RANKS=[[0,'Δόκιμος'],[10,'Ανθυποσμηναγός'],[25,'Υποσμηναγός'],[45,'Σμηναγός'],[65,'Επισμηναγός'],[85,'Αντισμήναρχος'],[105,'Σμήναρχος'],[125,'Ταξίαρχος']];
+const BADGES=[
+ {id:'first',a:'1',n:'Πρώτη πτήση',f:b=>b.some(x=>x>0)},
+ {id:'perfect',a:'★',n:'Τέλεια πτήση',f:b=>b.some((x,i)=>x===mx(i))},
+ {id:'num',a:'Α',n:'Άσος των αριθμών',f:b=>med(0,b[0])==='g'&&med(1,b[1])==='g'},
+ {id:'ops',a:'Π',n:'Άσος των πράξεων',f:b=>med(2,b[2])==='g'},
+ {id:'frac',a:'½',n:'Μάστορας των κλασμάτων',f:b=>[3,4,5].every(i=>med(i,b[i])==='g')},
+ {id:'all',a:'6',n:'Αποστολή εξετελέσθη',f:b=>b.every((x,i)=>med(i,x))},
+ {id:'ace',a:'✈',n:'Άσος της σμηνοστοιχίας',f:b=>b.every((x,i)=>med(i,x)==='g')}];
 const L=['Α','Β','Γ','Δ','Ε'];
-const fr=s=>s.replace(/\[\[(\d+) (\d+)\/(\d+)\]\]/g,'$1<span class="fr"><span>$2</span><span>$3</span></span>')
- .replace(/\[\[([^\/\]]+)\/([^\]]+)\]\]/g,'<span class="fr"><span>$1</span><span>$2</span></span>');
+const $=id=>document.getElementById(id);
+const fr=s=>s.replace(/\[\[(\d+) (\d+)\/(\d+)\]\]/g,'$1<span class="fr"><span>$2</span><span>$3</span></span>').replace(/\[\[([^\/\]]+)\/([^\]]+)\]\]/g,'<span class="fr"><span>$1</span><span>$2</span></span>');
 const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
 const num=v=>{v=String(v||'').trim().replace(/[\s.]/g,'').replace(',','.');return v===''?NaN:Number(v)};
-const st=Q.map(q=>({done:false,got:0,sel:q.p.map(()=>null)}));
-let lastQ=null;
+const qpts=i=>Q[i].p.reduce((a,p)=>a+p.pt,0);
+const mx=i=>MIS[i].q.reduce((a,q)=>a+qpts(q),0);
+const med=(i,s)=>{const r=s/mx(i);return r>=.9?'g':r>=.7?'s':r>=.5?'b':''};
+const MEDN={g:'Χρυσό',s:'Ασημένιο',b:'Χάλκινο'};
+const MEDC={g:'var(--gold)',s:'var(--silver)',b:'var(--bronze)'};
 
+/* ---- aircraft (top-down, nose up) ---- */
+const SH={
+ f16:'<path d="M50 3L54 16L55 72L53 93L47 93L45 72L46 16Z"/><path d="M46 40L8 63L8 69L46 61ZM54 40L92 63L92 69L54 61Z"/><path d="M47 78L29 90L29 95L47 89ZM53 78L71 90L71 95L53 89Z"/><path d="M46 22L43 40L46 40ZM54 22L57 40L54 40Z"/><rect x="6" y="55" width="3" height="18" rx="1.5"/><rect x="91" y="55" width="3" height="18" rx="1.5"/>',
+ mirage:'<path d="M50 3L54 16L55 80L53 93L47 93L45 80L46 16Z"/><path d="M47 30L6 84L47 84ZM53 30L94 84L53 84Z"/>',
+ phantom:'<path d="M50 4L57 20L59 88L41 88L43 20Z"/><path d="M43 40L16 64L8 61L10 70L43 66ZM57 40L84 64L92 61L90 70L57 66Z"/><path d="M43 78L26 94L43 90ZM57 78L74 94L57 90Z"/>',
+ canadair:'<path d="M50 6L55 14L55 80L52 96L48 96L45 80L45 14Z"/><path d="M5 34L95 34L95 44L5 44Z"/><path d="M36 86L64 86L64 92L36 92Z"/><path d="M29 24h7v20h-7ZM64 24h7v20h-7Z"/><path d="M22 23h21M57 23h21" stroke-width="2.5" stroke="#222"/>',
+ t6:'<path d="M50 6L54 12L54 70L51 94L49 94L46 70L46 12Z"/><path d="M8 36L92 36L87 48L13 48Z"/><path d="M37 84L63 84L60 91L40 91Z"/><path d="M38 5h24" stroke-width="3" stroke="#222"/>',
+ heli:'<ellipse cx="50" cy="40" rx="12" ry="17"/><path d="M48 55h4v37h-4Z"/><path d="M41 87h18v4h-18Z"/><g class="spin"><path d="M50 40L50 2M50 40L50 78M50 40L12 40M50 40L88 40" stroke="#222" stroke-width="3" stroke-linecap="round"/></g>'};
+const plane=(p,cls='')=>`<svg viewBox="0 0 100 100" class="${cls}" aria-hidden="true"><g fill="${p.c}" stroke="#0005" stroke-width="1">${SH[p.pl]}</g>${p.pl==='heli'?'<ellipse cx="50" cy="31" rx="7" ry="6" fill="#bfe6ff"/>':`<ellipse cx="50" cy="${p.pl==='canadair'?12:p.pl==='t6'?22:20}" rx="2.6" ry="${p.pl==='canadair'?3:6}" fill="#bfe6ff"/>`}</svg>`;
+const medalSvg=k=>k?`<svg class="medal" viewBox="0 0 34 40" aria-label="${MEDN[k]} μετάλλιο"><path d="M8 0h7l3 12h-7ZM19 0h7l-3 12h-7Z" fill="#1d5f9e"/><circle cx="17" cy="25" r="13" fill="${MEDC[k]}" stroke="#0004"/><path d="M17 17l2.4 5 5.4.6-4 3.7 1.1 5.3-4.9-2.7-4.9 2.7 1.1-5.3-4-3.7 5.4-.6Z" fill="#fff8"/></svg>`:'<svg class="medal" viewBox="0 0 34 40" aria-hidden="true"><circle cx="17" cy="25" r="12" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="3 3"/></svg>';
+
+/* ---- storage ---- */
+let DB={};try{DB=JSON.parse(localStorage.getItem('aeroE5')||'{}')||{}}catch(e){DB={}}
+const save=()=>{try{localStorage.setItem('aeroE5',JSON.stringify(DB))}catch(e){}};
+const rec=id=>DB[id]||(DB[id]={best:MIS.map(()=>0),flights:0});
+const score=id=>rec(id).best.reduce((a,b)=>a+b,0);
+const medals=id=>rec(id).best.map((b,i)=>med(i,b));
+const xp=id=>score(id)+medals(id).reduce((a,m)=>a+(m==='g'?5:m==='s'?3:m==='b'?1:0),0);
+const rankI=x=>{let r=0;RANKS.forEach((k,i)=>{if(x>=k[0])r=i});return r};
+const ins=r=>r===0?'<span class="ins" title="Δόκιμος"><i style="width:18px;height:6px;margin-top:6px"></i></span>':`<span class="ins">${r>=7?'<i class="w"></i>':''}${'<i></i>'.repeat(Math.min(r,6))}</span>`;
+const order=()=>PIL.slice().sort((a,b)=>xp(b.id)-xp(a.id)||score(b.id)-score(a.id)||a.n.localeCompare(b.n,'el'));
+const unlocked=(id,i)=>i===0||rec(id).best[i-1]>=mx(i-1)/2;
+
+let cur=null,lastView='v-map',run=null;
+function show(v){['v-hangar','v-map','v-mission','v-theory'].forEach(x=>$(x).classList.toggle('hide',x!==v));window.scrollTo(0,0)}
+
+/* ---- hangar ---- */
+function hangar(){
+  $('heroSvg').innerHTML=plane(PIL[5]);
+  $('pilots').innerHTML=PIL.map(p=>{const r=rankI(xp(p.id)),m=medals(p.id).filter(Boolean).length;
+    return `<button class="pc ${p.pl==='f16'?'f16':''}" data-p="${p.id}"><span class="pv">${plane(p)}</span><span><b>${p.n}${p.pl==='f16'?'<span class="star">F-16</span>':''}</b><span class="cs">«${p.cs}»</span><span class="mt" style="display:block">${p.pn}</span><span class="mt" style="display:block">${ins(r)}${RANKS[r][1]} · ${m} μετάλλια</span></span></button>`}).join('');
+  $('lb').innerHTML=order().map((p,i)=>{const ms=medals(p.id);
+    return `<tr><td class="pos">${i+1}</td><td>${plane(p,'mini')} <b>${p.n}</b> <span class="note">«${p.cs}»</span></td><td class="hide-s">${ins(rankI(xp(p.id)))}${RANKS[rankI(xp(p.id))][1]}</td><td class="r">${['g','s','b'].map(k=>`<span style="color:${MEDC[k]};font-weight:900">●</span>${ms.filter(x=>x===k).length}`).join(' ')}</td><td class="r">${score(p.id)}/100</td><td class="r"><b>${xp(p.id)}</b></td></tr>`}).join('');
+  show('v-hangar');
+}
+/* ---- map ---- */
+const NODES=[[90,200],[250,105],[415,190],[575,90],[735,180],[905,95]];
+function map(){
+  const p=cur,R=rec(p.id),x=xp(p.id),r=rankI(x);
+  $('mPv').innerHTML=plane(p);$('mName').textContent=`${p.n} «${p.cs}»`;$('mPlane').textContent=p.pn;
+  $('mRank').innerHTML=ins(r)+RANKS[r][1];
+  $('mScore').textContent=score(p.id);$('mXp').textContent=x;$('mPos').textContent=(order().findIndex(z=>z.id===p.id)+1)+'η';
+  if(r<RANKS.length-1){const a=RANKS[r][0],b=RANKS[r+1][0];$('mNext').textContent=`Χρειάζεσαι ${b-x} XP ακόμα για προαγωγή σε ${RANKS[r+1][1]}`;$('mXpBar').style.width=((x-a)/(b-a)*100)+'%'}
+  else{$('mNext').textContent='Έφτασες στον ανώτατο βαθμό: Ταξίαρχος!';$('mXpBar').style.width='100%'}
+  let at=0;MIS.forEach((_,i)=>{if(unlocked(p.id,i))at=i});
+  const [px,py]=NODES[at],nx=NODES[Math.min(at+1,5)],ang=at<5?Math.atan2(nx[1]-py,nx[0]-px)*180/Math.PI+90:0;
+  const route=NODES.map(n=>n.join(',')).join(' ');
+  $('map').innerHTML=`<svg viewBox="0 0 1000 280" role="img" aria-label="Χάρτης αποστολών">
+   <defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fb3d6"/><stop offset="1" stop-color="#1b7fa6"/></linearGradient></defs>
+   <rect width="1000" height="280" fill="url(#sea)"/>
+   <g fill="#e9dcb0" stroke="#c9b884" stroke-width="2"><path d="M40 230q40-40 110-20t60 50H30Z"/><path d="M330 70q40-30 90-5t10 45q-60 20-100-40Z"/><path d="M640 230q50-50 120-30t50 80H630Z"/><path d="M840 40q60-20 110 10t-20 60q-80 0-90-70Z"/><path d="M500 260q20-30 60-20t20 40Z"/></g>
+   <g fill="#5d9a54" opacity=".7"><circle cx="120" cy="225" r="14"/><circle cx="380" cy="75" r="11"/><circle cx="720" cy="225" r="16"/><circle cx="895" cy="55" r="12"/></g>
+   <g fill="#fff" opacity=".55"><ellipse cx="560" cy="40" rx="60" ry="14"/><ellipse cx="200" cy="40" rx="45" ry="11"/><ellipse cx="820" cy="250" rx="50" ry="12"/></g>
+   <polyline points="${route}" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="10 9" opacity=".9"/>
+   ${NODES.map(([x,y],i)=>{const u=unlocked(p.id,i),m=med(i,R.best[i]);return `<g><circle cx="${x}" cy="${y}" r="27" fill="${u?'#0d2f57':'#5b6b7c'}" stroke="${m?{g:'#e3b32a',s:'#aeb8c3',b:'#c47a3d'}[m]:'#fff'}" stroke-width="6"/><text x="${x}" y="${y+8}" text-anchor="middle" fill="#fff">${u?i+1:'–'}</text></g>`}).join('')}
+   <g class="tplane" transform="translate(${px-34} ${py-92}) rotate(${ang} 34 34)"><svg width="68" height="68" viewBox="0 0 100 100"><g fill="${p.c}" stroke="#0006" stroke-width="1.5">${SH[p.pl]}</g></svg></g></svg>`;
+  $('missions').innerHTML=MIS.map((m,i)=>{const u=unlocked(p.id,i),b=R.best[i],md=med(i,b);
+    return `<div class="mc ${u?'':'lock'}"><div class="row"><h3>${i+1}. ${m.n}</h3>${medalSvg(md)}</div><div class="d">${m.d}</div><div class="row"><span class="note">${u?`Καλύτερο: ${b}/${mx(i)}`:`Κλειδωμένη: πάρε ${Math.ceil(mx(i-1)/2)}/${mx(i-1)} στην αποστολή ${i}`}</span><button class="btn" data-m="${i}" ${u?'':'disabled'}>${b?'Ξαναπέτα':'Απογείωση'}</button></div></div>`}).join('');
+  const got=BADGES.filter(b=>b.f(R.best));
+  $('bCount').textContent=`${got.length} από ${BADGES.length}`;
+  $('badges').innerHTML=BADGES.map(b=>`<span class="badge ${got.includes(b)?'on':'off'}"><span class="bi">${b.a}</span>${b.n}</span>`).join('');
+  show('v-map');
+}
+/* ---- mission ---- */
 function partHTML(p,qi,pi){
   const id=`q${qi}p${pi}`;let h=p.l?`<div class="pl">${fr(p.l)}</div>`:'';
   if(p.k==='mc')h+=`<div class="opts" role="group">${p.o.map((o,i)=>`<button class="opt" data-q="${qi}" data-p="${pi}" data-v="${i}" aria-pressed="false"><span class="l">${L[i]}.</span> ${fr(o)}</button>`).join('')}</div>`;
@@ -354,96 +515,76 @@ function partHTML(p,qi,pi){
   if(p.k==='mix')h+=`<span class="mix"><input class="n s" id="${id}w" inputmode="numeric" aria-label="ακέραιος"><span class="fin"><input class="n s" id="${id}a" inputmode="numeric" aria-label="αριθμητής"><hr><input class="n s" id="${id}b" inputmode="numeric" aria-label="παρονομαστής"></span></span>`;
   return `<div class="pt">${h}<div class="mark" id="${id}m"></div></div>`;
 }
-function render(){
-  let h='',u=0;
-  Q.forEach((q,i)=>{
-    if(q.u!==u){u=q.u;const tot=Q.filter(x=>x.u===u).reduce((s,x)=>s+x.p.reduce((a,p)=>a+p.pt,0),0);h+=`<div class="unit"><h2>${UN[u]}</h2><span>${tot} μονάδες</span></div>`}
-    const pts=q.p.reduce((a,p)=>a+p.pt,0);
-    h+=`<article class="q" id="q${i}"><div class="qh"><b>${i+1})</b><span class="pts" id="q${i}pts">${pts} μονάδες</span></div><div class="qb"><p class="qt">${fr(q.t)}</p>${q.p.map((p,pi)=>partHTML(p,i,pi)).join('')}
-    <div class="acts"><button class="chk" data-c="${i}">Έλεγχος</button><button class="lnk" data-t="${q.th}" data-q="${i}">Θεωρία</button></div>
-    <div class="fb" id="q${i}fb"></div></div></article>`;
-  });
-  document.getElementById('qs').innerHTML=h;
+function start(mi){run={mi,k:0,got:0,sel:null,done:false};$('qTitle').textContent=`Αποστολή ${mi+1}: ${MIS[mi].n}`;$('altPlane').innerHTML=plane(cur);qShow();show('v-mission')}
+function qShow(){
+  const i=MIS[run.mi].q[run.k],q=Q[i];run.sel=q.p.map(()=>null);run.done=false;
+  $('qPts').textContent=`${run.got} πόντοι`;
+  const pr=run.k/4*100;$('altFill').style.width=pr+'%';$('altPlane').firstChild.style.left=`max(23px,${pr}%)`;
+  $('qBox').innerHTML=`<article class="q" id="qc"><div class="qh"><b>Ερώτηση ${run.k+1} από 4</b><span class="pts" id="qcp">${qpts(i)} πόντοι</span></div><div class="qb"><p class="qt">${fr(q.t)}</p>${q.p.map((p,pi)=>partHTML(p,i,pi)).join('')}
+   <div class="acts"><button class="btn" id="chk">Έλεγχος</button><button class="lnk" data-t="${q.th}">Θεωρία</button></div><div id="fb"></div></div></article>`;
+  window.scrollTo(0,0);
 }
-function grade(i){
-  const q=Q[i],s=st[i];if(s.done)return;let got=0;
+function grade(){
+  if(run.done)return;const i=MIS[run.mi].q[run.k],q=Q[i];let got=0;
   q.p.forEach((p,pi)=>{
-    const id=`q${i}p${pi}`,m=document.getElementById(id+'m');let ok=false,note='';
-    if(p.k==='mc'||p.k==='cmp'){
-      const v=s.sel[pi];ok=p.k==='mc'?v===p.a:v===p.a;
-      document.querySelectorAll(`.opt[data-q="${i}"][data-p="${pi}"]`).forEach(b=>{b.disabled=true;const bv=p.k==='mc'?+b.dataset.v:b.dataset.v;if(bv===p.a)b.classList.add('right');else if(bv===v)b.classList.add('wrong')});
-      if(v===null)note='Δεν απάντησες.';
-    }else if(p.k==='num'){
-      const e=document.getElementById(id);const v=num(e.value);ok=v===p.a;e.disabled=true;if(isNaN(v))note='Δεν απάντησες.';
-      if(!ok)note+=` Σωστή απάντηση: ${p.a.toLocaleString('el-GR')}${p.u?' '+p.u:''}`;
-    }else if(p.k==='frac'){
-      const a=num(document.getElementById(id+'a').value),b=num(document.getElementById(id+'b').value);
-      [id+'a',id+'b'].forEach(x=>document.getElementById(x).disabled=true);
-      const eq=b>0&&a*p.a[1]===b*p.a[0];const simp=eq&&gcd(a,b)===1;
-      ok=p.m==='simp'?simp:eq;
-      if(eq&&!simp&&p.m==='simp')note='Ισοδύναμο, αλλά δεν είναι ανάγωγο: απλοποίησε μέχρι τέλους.';
-      else if(eq&&!simp)note=`Σωστό! Απλοποιείται σε ${fr(`[[${p.a[0]}/${p.a[1]}]]`)}.`;
-      if(!ok)note+=` Σωστή απάντηση: ${fr(`[[${p.a[0]}/${p.a[1]}]]`)}`;
-    }else if(p.k==='mix'){
-      const w=num(document.getElementById(id+'w').value),a=num(document.getElementById(id+'a').value),b=num(document.getElementById(id+'b').value);
-      [id+'w',id+'a',id+'b'].forEach(x=>document.getElementById(x).disabled=true);
-      ok=w===p.a[0]&&b>0&&a<b&&a*p.a[2]===b*p.a[1];
-      if(!ok)note=`Σωστή απάντηση: ${fr(`[[${p.a[0]} ${p.a[1]}/${p.a[2]}]]`)}`;
-    }
+    const id=`q${i}p${pi}`,m=$(id+'m');let ok=false,note='';
+    if(p.k==='mc'||p.k==='cmp'){const v=run.sel[pi];ok=v===p.a;
+      document.querySelectorAll(`.opt[data-p="${pi}"]`).forEach(b=>{b.disabled=true;const bv=p.k==='mc'?+b.dataset.v:b.dataset.v;if(bv===p.a)b.classList.add('right');else if(bv===v)b.classList.add('wrong')});
+      if(v===null)note='Δεν απάντησες.';}
+    else if(p.k==='num'){const e=$(id),v=num(e.value);ok=v===p.a;e.disabled=true;if(isNaN(v))note='Δεν απάντησες.';if(!ok)note+=` Σωστή απάντηση: ${p.a.toLocaleString('el-GR')}${p.u?' '+p.u:''}`}
+    else if(p.k==='frac'){const a=num($(id+'a').value),b=num($(id+'b').value);$(id+'a').disabled=$(id+'b').disabled=true;
+      const eq=b>0&&a*p.a[1]===b*p.a[0],simp=eq&&gcd(a,b)===1;ok=p.m==='simp'?simp:eq;
+      if(eq&&!simp&&p.m==='simp')note='Ισοδύναμο, αλλά δεν είναι ανάγωγο: απλοποίησε μέχρι τέλους.';else if(eq&&!simp)note=`Σωστό! Απλοποιείται σε ${fr(`[[${p.a[0]}/${p.a[1]}]]`)}.`;
+      if(!ok)note+=` Σωστή απάντηση: ${fr(`[[${p.a[0]}/${p.a[1]}]]`)}`}
+    else if(p.k==='mix'){const w=num($(id+'w').value),a=num($(id+'a').value),b=num($(id+'b').value);[id+'w',id+'a',id+'b'].forEach(x=>$(x).disabled=true);
+      ok=w===p.a[0]&&b>0&&a<b&&a*p.a[2]===b*p.a[1];if(!ok)note=`Σωστή απάντηση: ${fr(`[[${p.a[0]} ${p.a[1]}/${p.a[2]}]]`)}`}
     if(ok)got+=p.pt;
     m.className='mark '+(ok?'y':'x');m.innerHTML=(ok?`✓ Σωστό (+${p.pt})`:`✗ Λάθος (0/${p.pt})`)+(note?` <span style="font-weight:400">${note}</span>`:'');
   });
-  s.done=true;s.got=got;
-  const tot=q.p.reduce((a,p)=>a+p.pt,0),cls=got===tot?'ok':got===0?'bad':'part';
-  const card=document.getElementById('q'+i);card.classList.add(cls);
-  document.getElementById(`q${i}pts`).textContent=`${got} / ${tot} μονάδες`;
-  const fb=document.getElementById(`q${i}fb`);fb.className='fb show '+cls;
-  fb.innerHTML=`<h4>${cls==='ok'?'Μπράβο, όλα σωστά!':cls==='part'?'Σχεδόν! Δες πού ξέφυγες:':'Δεν πειράζει, δες τη λύση βήμα-βήμα:'}</h4><ol>${q.s.map(x=>`<li>${fr(x)}</li>`).join('')}</ol>`;
-  card.querySelector('.chk').disabled=true;
-  upd();
+  run.done=true;run.got+=got;const tot=qpts(i),cls=got===tot?'ok':got===0?'bad':'part';
+  $('qc').classList.add(cls);$('qcp').textContent=`${got} / ${tot} πόντοι`;$('qPts').textContent=`${run.got} πόντοι`;
+  const last=run.k===3;
+  $('fb').innerHTML=`<div class="fb ${cls}"><h4>${cls==='ok'?'Στόχος επιτεύχθηκε! Όλα σωστά.':cls==='part'?'Σχεδόν! Δες πού ξέφυγες:':'Αναταράξεις! Δες τη λύση βήμα-βήμα:'}</h4><ol>${q.s.map(x=>`<li>${fr(x)}</li>`).join('')}</ol></div><div class="acts"><button class="btn" id="nxt">${last?'Προσγείωση και απολογισμός':'Επόμενη ερώτηση →'}</button></div>`;
+  $('chk').disabled=true;
+  const pr=(run.k+1)/4*100;$('altFill').style.width=pr+'%';$('altPlane').firstChild.style.left=`min(calc(100% - 23px),${pr}%)`;
 }
-function upd(){
-  const got=st.reduce((a,s)=>a+s.got,0),done=st.filter(s=>s.done).length;
-  const poss=Q.reduce((a,q,i)=>a+(st[i].done?q.p.reduce((x,p)=>x+p.pt,0):0),0);
-  document.getElementById('sc').textContent=got;
-  document.getElementById('sc2').textContent=done?`${got} από ${poss} μονάδες στις ασκήσεις που ελέγχθηκαν`:'Δεν έχει ελεγχθεί καμία άσκηση';
-  document.getElementById('prog').textContent=`${done} από ${Q.length} ασκήσεις`;
-  document.getElementById('mg').style.width=got+'%';document.getElementById('mr').style.width=(poss-got)+'%';
+function debrief(){
+  const p=cur,R=rec(p.id),mi=run.mi,g=run.got,M=mx(mi),md=med(mi,g);
+  const x0=xp(p.id),r0=rankI(x0),b0=BADGES.filter(b=>b.f(R.best)).map(b=>b.id),u0=unlocked(p.id,mi+1),prev=R.best[mi];
+  if(g>prev)R.best[mi]=g;R.flights++;save();
+  const x1=xp(p.id),r1=rankI(x1),nb=BADGES.filter(b=>b.f(R.best)&&!b0.includes(b.id)),nu=mi<5&&!u0&&unlocked(p.id,mi+1);
+  $('dSub').textContent=`Απολογισμός · Αποστολή ${mi+1}: ${MIS[mi].n}`;
+  $('dT').textContent=g===M?'Τέλεια πτήση!':md==='g'?'Εξαιρετική πτήση!':md?'Αποστολή επιτυχής!':'Η αποστολή χρειάζεται επανάληψη';
+  $('dScore').innerHTML=`${g}<small style="font-size:.4em"> / ${M}</small>`;
+  $('dIn').innerHTML=`${medalSvg(md)}<p style="margin:4px 0"><b>${md?MEDN[md]+' μετάλλιο':'Χωρίς μετάλλιο αυτή τη φορά'}</b>${g>prev&&prev?` · νέο ρεκόρ (πριν ${prev})`:''}</p>
+   <p class="note">Χρυσό από ${Math.ceil(M*.9)}, ασημένιο από ${Math.ceil(M*.7)}, χάλκινο από ${Math.ceil(M*.5)} πόντους.</p>
+   ${r1>r0?`<div class="promo">${ins(r1)} ΠΡΟΑΓΩΓΗ! ${p.v}, είσαι πλέον ${RANKS[r1][1]}!</div>`:''}
+   ${nu?`<div class="unl">Ξεκλείδωσε η αποστολή ${mi+2}: ${MIS[mi+1].n}</div>`:''}
+   ${!md&&mi<5&&!unlocked(p.id,mi+1)?`<div class="unl" style="background:var(--partbg);color:var(--part)">Για να ανοίξει η επόμενη αποστολή χρειάζεσαι ${Math.ceil(M/2)} πόντους. Διάβασε τη θεωρία και ξαναπέτα!</div>`:''}
+   ${nb.map(b=>`<div class="unl" style="background:var(--bar);color:var(--ink)">Νέα διάκριση: <b>${b.n}</b></div>`).join('')}
+   <p>XP: ${x0} → <b>${x1}</b> · Θέση στη σμηνοστοιχία: <b>${order().findIndex(z=>z.id===p.id)+1}η</b></p>
+   <div class="row">${nu?`<button class="btn" data-m="${mi+1}">Επόμενη αποστολή</button>`:''}<button class="ghost" data-m="${mi}">Ξαναπέτα</button><button class="ghost" id="dMap">Στον χάρτη</button></div>`;
+  $('ov').classList.add('show');
 }
-function showView(v){
-  const t=v==='th';document.getElementById('v-test').classList.toggle('hide',t);document.getElementById('v-th').classList.toggle('hide',!t);
-  document.getElementById('tb-test').setAttribute('aria-selected',!t);document.getElementById('tb-th').setAttribute('aria-selected',t);
-  document.getElementById('back').classList.toggle('show',t&&lastQ!==null);
-}
-function results(){
-  Q.forEach((_,i)=>grade(i));
-  const got=st.reduce((a,s)=>a+s.got,0);
-  document.getElementById('rs').textContent=got;
-  document.getElementById('rt').textContent=got>=90?'Άριστα! Είσαι έτοιμος/η για το διαγώνισμα.':got>=75?'Πολύ καλά! Λίγη επανάληψη ακόμα στα λάθη.':got>=50?'Καλή προσπάθεια. Διάβασε τη θεωρία των λαθών και ξαναπροσπάθησε.':'Χρειάζεται επανάληψη. Ξεκίνα από τη θεωρία και ξαναδοκίμασε.';
-  document.getElementById('ru').innerHTML=[1,2,3].map(u=>{let g=0,t=0;Q.forEach((q,i)=>{if(q.u===u){g+=st[i].got;t+=q.p.reduce((a,p)=>a+p.pt,0)}});
-    return `<div class="ur"><div><span>${UN[u]}</span><b>${g}/${t}</b></div><div class="track"><i class="g" style="width:${g/t*100}%"></i><i class="r" style="width:${(t-g)/t*100}%"></i></div></div>`}).join('');
-  const wr=Q.map((q,i)=>({q,i})).filter(x=>st[x.i].got<x.q.p.reduce((a,p)=>a+p.pt,0));
-  document.getElementById('rw').innerHTML=wr.length?`<p style="margin:16px 0 4px"><b>Να ξαναδείς:</b></p><ul class="wr">${wr.map(x=>`<li>Άσκηση ${x.i+1}: ${document.querySelector('#'+x.q.th+' summary').textContent}</li>`).join('')}</ul>`:'';
-  document.getElementById('ov').classList.add('show');
-}
-render();
+/* ---- events ---- */
 document.addEventListener('click',e=>{
-  const o=e.target.closest('.opt');
-  if(o&&!o.disabled){const qi=+o.dataset.q,pi=+o.dataset.p,p=Q[qi].p[pi];st[qi].sel[pi]=p.k==='mc'?+o.dataset.v:o.dataset.v;
-    document.querySelectorAll(`.opt[data-q="${qi}"][data-p="${pi}"]`).forEach(b=>b.setAttribute('aria-pressed',b===o));return}
-  const c=e.target.closest('.chk');if(c){grade(+c.dataset.c);return}
-  const t=e.target.closest('.lnk');
-  if(t){lastQ=+t.dataset.q;showView('th');const d=document.getElementById(t.dataset.t);d.open=true;d.scrollIntoView({block:'start'});return}
+  const t=e.target;
+  const pc=t.closest('.pc');if(pc){cur=PIL.find(p=>p.id===pc.dataset.p);map();return}
+  const o=t.closest('.opt');if(o&&!o.disabled&&run){const pi=+o.dataset.p,i=MIS[run.mi].q[run.k],p=Q[i].p[pi];run.sel[pi]=p.k==='mc'?+o.dataset.v:o.dataset.v;document.querySelectorAll(`.opt[data-p="${pi}"]`).forEach(b=>b.setAttribute('aria-pressed',b===o));return}
+  if(t.closest('#chk')){grade();return}
+  if(t.closest('#nxt')){if(run.k<3){run.k++;qShow()}else debrief();return}
+  const m=t.closest('[data-m]');if(m&&!m.disabled){$('ov').classList.remove('show');start(+m.dataset.m);return}
+  if(t.closest('#dMap')){$('ov').classList.remove('show');map();return}
+  const l=t.closest('.lnk');if(l){lastView='v-mission';show('v-theory');const d=$(l.dataset.t);d.open=true;d.scrollIntoView({block:'start'});return}
 });
-document.getElementById('tb-test').onclick=()=>showView('test');
-document.getElementById('tb-th').onclick=()=>showView('th');
-document.getElementById('back').onclick=()=>{showView('test');if(lastQ!==null)document.getElementById('q'+lastQ).scrollIntoView({block:'start'})};
-document.getElementById('submit').onclick=()=>{const left=st.filter(s=>!s.done).length;
-  if(left&&!document.getElementById('submit').dataset.sure){const b=document.getElementById('submit');b.dataset.sure=1;b.textContent=`Σίγουρα; Μένουν ${left}`;setTimeout(()=>{delete b.dataset.sure;b.textContent='Παράδοση'},4000);return}
-  results()};
-document.getElementById('close').onclick=()=>{document.getElementById('ov').classList.remove('show');showView('test');window.scrollTo(0,0)};
-document.getElementById('again').onclick=()=>{st.forEach((s,i)=>{s.done=false;s.got=0;s.sel=Q[i].p.map(()=>null)});render();upd();document.getElementById('ov').classList.remove('show');showView('test');window.scrollTo(0,0)};
-document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('ov').classList.remove('show')});
+$('toHangar').onclick=hangar;
+$('toTheory').onclick=()=>{lastView='v-map';show('v-theory')};
+$('thBack').onclick=()=>{show(lastView);if(lastView==='v-mission'&&$('qc'))$('qc').scrollIntoView({block:'start'})};
+$('abort').onclick=()=>{run=null;map()};
+$('reset').onclick=()=>{const b=$('reset');if(!b.dataset.s){b.dataset.s=1;b.textContent='Σίγουρα; Πάτα ξανά για μηδενισμό';setTimeout(()=>{delete b.dataset.s;b.textContent='Μηδενισμός προόδου πιλότου'},4000);return}
+  delete DB[cur.id];save();delete b.dataset.s;b.textContent='Μηδενισμός προόδου πιλότου';map()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('ov').classList.contains('show')){$('ov').classList.remove('show');map()}});
+hangar();
 }
 </script>
 </body>
