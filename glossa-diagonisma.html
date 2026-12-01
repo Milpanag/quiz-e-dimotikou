@@ -3,142 +3,192 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Διαγώνισμα Γλώσσας Ε΄</title>
+<title>Γλώσσα Ε΄ – Ο Μεγάλος Αγώνας</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@600;700&family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Play:wght@400;700&family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: friendly, calm, encouraging — a teacher's notebook, not a game show
-   IDEA: the school exercise book (τετράδιο) — ruled lines, red margin, blue ink
-   PICTURE: the question card itself, drawn as a ruled notebook page
-   COLOUR and TYPE: paper white, ink blue, margin red; Comfortaa titles, Noto Sans body
-   LAYOUT: header with progress, question page, number map; notes slide in from the side */
-:root{color-scheme:light dark;
---bg:light-dark(#eef1f7,#121725);--paper:light-dark(#fffefa,#1b2236);--line:light-dark(#d9e3f3,#2a3550);
---ink:light-dark(#1b2a52,#e6ebf7);--soft:light-dark(#55627f,#a5b0c9);--blue:light-dark(#1f45b5,#8fb0ff);
---red:light-dark(#d23c32,#ff7b70);--ok:light-dark(#1f7a3a,#6fd28f);--okbg:light-dark(#e3f4e8,#173826);
---bad:light-dark(#b3261e,#ff8a80);--badbg:light-dark(#fbe6e4,#3d1d1d);--chip:light-dark(#e6ecfa,#243058)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* VOICE: energetic race-day game for a 10-year-old who loves cars and boats; still a real grammar test
+   IDEA: a championship of 10 races, alternating road circuits and sea routes
+   PICTURE: the race lane on top of every question — your vehicle chasing two rivals to the chequered line
+   COLOUR and TYPE: asphalt night blue, sea blue, racing yellow accent; Play titles, Noto Sans body
+   LAYOUT: hub (races / garage & marina / team / notes) → race screen → podium */
+:root{color-scheme:dark;--bg:#0e1626;--panel:#16223a;--panel2:#1d2c4a;--line:#2a3b5e;--ink:#eef3ff;--soft:#9fb0d0;
+--y:#ffc928;--sea:#1f8fe0;--road:#2b3140;--ok:#3ddc84;--bad:#ff6b6b;--okbg:#123a2a;--badbg:#3c1820}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Noto Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Comfortaa,"Noto Sans",sans-serif;line-height:1.15;text-wrap:balance;margin:0}
-button{font:inherit;color:inherit;cursor:pointer}
-button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.top{background:var(--blue);color:#fff;padding:20px max(4vw,16px) 18px}
-:root .top{background:light-dark(#1f45b5,#1b2a5c)}
-.topin{max-width:980px;margin:auto;display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;justify-content:space-between}
-.top h1{font-size:clamp(22px,4vw,32px)}
-.top p{margin:4px 0 0;opacity:.85;font-size:15px}
-.tbtn{background:#fff;color:#1f45b5;border:0;border-radius:999px;padding:10px 18px;font-weight:700;min-height:44px}
-.tbtn.ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.6)}
-.acts{display:flex;gap:10px;flex-wrap:wrap}
-.prog{max-width:980px;margin:14px auto 0;display:flex;gap:14px;align-items:center;font-size:15px}
-.bar{flex:1;height:10px;background:rgba(255,255,255,.25);border-radius:9px;overflow:hidden;display:flex}
-.bar i{display:block;height:100%}
-.bar .g{background:#7ee29a}.bar .r{background:#ff9a91}
-main{max-width:980px;margin:0 auto;padding:22px max(4vw,16px) 60px}
-.page{background:var(--paper);border-radius:14px;box-shadow:0 1px 0 var(--line),0 10px 30px -18px rgba(20,30,70,.45);
-position:relative;padding:26px 24px 24px 64px;
-background-image:linear-gradient(90deg,transparent 46px,var(--red) 46px,var(--red) 48px,transparent 48px),
-repeating-linear-gradient(transparent 0 33px,var(--line) 33px 34px);background-color:var(--paper)}
-.meta{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:10px;font-size:14px;color:var(--soft)}
-.chip{background:var(--chip);color:var(--blue);border-radius:999px;padding:4px 12px;font-weight:600;border:0;min-height:32px}
-.qn{font-family:Comfortaa,sans-serif;font-weight:700;color:var(--red);font-size:15px}
-.q{font-size:clamp(19px,2.6vw,23px);font-weight:600;margin:4px 0 18px;line-height:1.45}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans",system-ui,sans-serif;overflow-x:clip;
+background-image:radial-gradient(1200px 500px at 50% -200px,#1b3566 0,transparent 70%)}
+h1,h2,h3{font-family:Play,"Noto Sans",sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 max(3vw,12px)}
+/* top bar */
+.bar{position:sticky;top:0;z-index:4;background:rgba(14,22,38,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.barin{display:flex;align-items:center;gap:10px;min-height:60px;flex-wrap:wrap;padding-block:6px}
+.who{display:flex;align-items:center;gap:8px;flex:1}
+.who svg{width:40px;height:40px;flex:none}
+.who b{font-family:Play,sans-serif;font-size:17px;display:block;line-height:1.1}
+.who small{color:var(--soft);font-size:13px}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--panel2);border-radius:999px;padding:6px 12px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.coin{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3b0,#ffc928 45%,#c98d00);box-shadow:inset 0 0 0 2px #b07a00;flex:none}
+.star{color:var(--y)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:8px 0 10px}
+.tab{flex:none;border:0;background:var(--panel);border-radius:999px;padding:10px 16px;min-height:44px;font-weight:700;color:var(--soft)}
+.tab.on{background:var(--y);color:#1a1300}
+main{padding:18px 0 90px}
+.sec-h{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:6px 0 14px;flex-wrap:wrap}
+.sec-h h2{font-size:clamp(24px,4vw,32px)}
+.sec-h p{margin:4px 0 0;color:var(--soft)}
+/* level map */
+.levels{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px}
+.lv{position:relative;text-align:start;border:2px solid var(--line);border-radius:18px;padding:14px;background:var(--panel);overflow:hidden;min-height:150px;display:flex;flex-direction:column;gap:6px}
+.lv.car{background:linear-gradient(160deg,#1f2738,#141b2a)}
+.lv.boat{background:linear-gradient(160deg,#0f3358,#0b2440)}
+.lv:not([disabled]):hover{border-color:var(--y)}
+.lv[disabled]{opacity:.55;cursor:not-allowed}
+.lv .n{font-family:Play,sans-serif;font-size:13px;color:var(--y);font-weight:700}
+.lv h3{font-size:19px}
+.lv .st{font-size:20px;letter-spacing:2px}
+.lv .st i{font-style:normal;color:#44557a}.lv .st i.on{color:var(--y)}
+.lv .rw{font-size:13px;color:var(--soft)}
+.lv svg.v{position:absolute;right:8px;bottom:6px;width:110px;height:55px;opacity:.95}
+.lv .lock{position:absolute;right:14px;top:12px;font-weight:700;font-size:13px;background:#0008;border-radius:8px;padding:3px 8px}
+.champ{margin-top:16px;border-radius:18px;padding:16px;background:linear-gradient(90deg,#3a2b00,#16223a);border:2px solid #6b5200;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.champ b{font-family:Play,sans-serif;font-size:20px}
+/* garage */
+.show{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-bottom:18px}
+.stage{border-radius:18px;padding:12px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between}
+.stage.car{background:linear-gradient(#1a2233 60%,#2b3140 60%)}
+.stage.boat{background:linear-gradient(#123a66 55%,#0d5aa0 55%)}
+.stage svg{width:100%;max-width:240px;height:110px;align-self:center}
+.stage span{font-size:13px;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:8px 0 22px}
+.it{border:2px solid var(--line);background:var(--panel);border-radius:14px;padding:10px;text-align:center;display:flex;flex-direction:column;gap:4px;align-items:center;min-height:44px}
+.it svg{width:100%;height:56px}
+.it b{font-size:14px}.it small{font-size:12px;color:var(--soft);line-height:1.3}
+.it.on{border-color:var(--y);box-shadow:0 0 0 2px #ffc92833 inset}
+.it.lockd{opacity:.5}
+.sw{width:44px;height:44px;border-radius:50%;border:3px solid #fff3}
+h3.g{font-size:20px;margin-top:6px}
+.hint{color:var(--soft);font-size:14px;margin:2px 0 0}
+/* team */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:12px;margin:10px 0 22px}
+.card{border:2px solid var(--line);background:var(--panel);border-radius:18px;padding:14px;text-align:start;display:flex;gap:12px;align-items:flex-start}
+.card svg{width:56px;height:56px;flex:none}
+.card b{font-family:Play,sans-serif;font-size:18px;display:block}
+.card small{color:var(--soft);display:block;line-height:1.35}
+.card .pw{display:inline-block;margin-top:6px;background:var(--panel2);color:var(--y);font-weight:700;font-size:13px;border-radius:8px;padding:3px 8px}
+.card.on{border-color:var(--y);background:#2a2a1a}
+.btn{border:0;background:var(--y);color:#1a1300;font-weight:700;border-radius:999px;padding:12px 22px;min-height:48px;font-size:17px}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn[disabled]{opacity:.4;cursor:default}
+/* race */
+.race{display:grid;gap:12px}
+.rhead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.rhead h2{font-size:clamp(20px,3.4vw,26px)}
+.rhead .meta{color:var(--soft);font-size:14px}
+.lane{position:relative;border-radius:16px;overflow:hidden;height:192px;border:2px solid var(--line)}
+.lane.car{background:repeating-linear-gradient(90deg,transparent 0 34px,#ffffff10 34px 36px),linear-gradient(#2b3140,#232836)}
+.lane.boat{background:linear-gradient(#1679c9,#0b4f8f)}
+.lane.boat::before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(circle at 20% 120%,transparent 0 14px,#ffffff14 15px 16px);opacity:.8}
+.track{position:absolute;left:0;right:0;height:64px;border-bottom:2px dashed #ffffff30}
+.track:last-of-type{border-bottom:0}
+.lane.boat .track{border-bottom-color:#ffffff22}
+.finish{position:absolute;top:0;bottom:0;right:22px;width:18px;background:conic-gradient(#fff 0 25%,#111 0 50%,#fff 0 75%,#111 0) 0 0/18px 18px;opacity:.9}
+.racer{position:absolute;width:86px;height:44px;transition:left .7s cubic-bezier(.3,1.3,.5,1);transform:translateX(-10%)}
+.racer svg{width:100%;height:100%;display:block}
+.racer .tag{position:absolute;left:-2px;top:-14px;font-size:11px;font-weight:700;background:#000a;border-radius:6px;padding:0 5px;white-space:nowrap}
+.racer.me .tag{background:var(--y);color:#1a1300}
+.boost .racer.me{filter:drop-shadow(-12px 0 6px #ffc928aa)}
+.qcard{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:18px}
+.qtop{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.chip{border:0;background:var(--panel2);color:var(--y);border-radius:999px;padding:6px 12px;font-weight:700;font-size:13px;min-height:34px}
+.qno{font-family:Play,sans-serif;color:var(--soft);font-weight:700}
+.q{font-size:clamp(18px,2.6vw,22px);font-weight:600;line-height:1.45;margin:4px 0 14px}
 .opts{display:grid;gap:10px}
-.opt{display:flex;gap:12px;align-items:flex-start;text-align:start;background:var(--paper);border:2px solid var(--line);
-border-radius:12px;padding:12px 14px;min-height:52px;transition:border-color .15s,background .15s}
-.opt:hover:not([disabled]){border-color:var(--blue)}
-.opt b{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--chip);color:var(--blue);font-size:15px}
+.opt{display:flex;gap:12px;align-items:center;text-align:start;background:var(--panel2);border:2px solid transparent;border-radius:14px;padding:12px 14px;min-height:54px;font-size:17px;position:relative;overflow:hidden}
+.opt:hover:not([disabled]){border-color:var(--y)}
+.opt b{flex:none;width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:#0e1626;color:var(--y);font-family:Play,sans-serif}
+.opt span{position:relative;z-index:1}
+.opt .poll{position:absolute;inset:0 auto 0 0;background:#ffc92822;z-index:0}
+.opt .pct{margin-inline-start:auto;font-weight:700;color:var(--y);position:relative;z-index:1}
 .opt[disabled]{cursor:default}
-.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.ok b{background:var(--ok);color:#fff}
-.opt.no{border-color:var(--bad);background:var(--badbg)}.opt.no b{background:var(--bad);color:#fff}
-.fb{margin-top:16px;border-radius:12px;padding:14px 16px;display:none}
-.fb.show{display:block}
-.fb.ok{background:var(--okbg);border-inline-start:5px solid var(--ok)}
-.fb.no{background:var(--badbg);border-inline-start:5px solid var(--bad)}
-.fb strong{display:block;margin-bottom:2px}
-.nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-top:20px}
-.btn{border:2px solid var(--blue);background:transparent;color:var(--blue);border-radius:999px;padding:9px 18px;font-weight:700;min-height:44px}
-.btn.fill{background:var(--blue);color:light-dark(#fff,#121725)}
-.btn.link{border:0;padding:9px 4px;text-decoration:underline;text-underline-offset:3px}
-.btn[disabled]{opacity:.35;cursor:default}
-.mapw{margin-top:28px}
-.mapw h2{font-size:18px;margin-bottom:10px}
-.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--soft);margin-bottom:10px}
-.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px;background:var(--c)}
-.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px}
-.map button{border:2px solid var(--line);background:var(--paper);border-radius:8px;min-height:40px;font-size:14px;font-weight:600}
-.map .g{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
-.map .r{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
-.map .cur{outline:3px solid var(--blue);outline-offset:1px}
+.opt.gone{opacity:.25;text-decoration:line-through}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.ok b{background:var(--ok);color:#06210f}
+.opt.no{border-color:var(--bad);background:var(--badbg)}.opt.no b{background:var(--bad);color:#2a0606}
+.helps{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.hb{display:flex;align-items:center;gap:6px;border:2px solid var(--line);background:#0e1626;border-radius:12px;padding:8px 12px;min-height:44px;font-weight:700;font-size:14px}
+.hb em{font-style:normal;background:var(--y);color:#1a1300;border-radius:999px;padding:0 7px;font-size:12px}
+.hb[disabled]{opacity:.35;cursor:default}
+.hb.notes{margin-inline-start:auto}
+.talk{display:flex;gap:10px;align-items:flex-start;margin-top:14px}
+.talk svg{width:44px;height:44px;flex:none}
+.bubble{background:#0e1626;border:2px solid var(--line);border-radius:14px;border-top-left-radius:4px;padding:10px 12px;flex:1}
+.bubble.ok{border-color:var(--ok)}.bubble.no{border-color:var(--bad)}
+.bubble strong{display:block}
+.bubble p{margin:4px 0 0}
+.bubble .lnk{background:none;border:0;padding:0;color:var(--y);text-decoration:underline;text-underline-offset:3px;font-weight:700;margin-top:6px}
+.next{display:flex;justify-content:space-between;gap:10px;margin-top:14px;flex-wrap:wrap}
+.float{position:fixed;left:50%;top:40%;transform:translate(-50%,0);font-family:Play,sans-serif;font-size:34px;font-weight:700;color:var(--y);pointer-events:none;z-index:9;text-shadow:0 3px 12px #000;animation:up 1s ease forwards}
+@keyframes up{from{opacity:0;transform:translate(-50%,20px) scale(.8)}20%{opacity:1}to{opacity:0;transform:translate(-50%,-60px) scale(1.1)}}
+/* podium */
+.pod{text-align:center;display:grid;gap:12px;justify-items:center}
+.pod .place{font-family:Play,sans-serif;font-size:clamp(40px,9vw,64px);color:var(--y);line-height:1}
+.pod .bigst{font-size:46px;letter-spacing:6px}.pod .bigst i{font-style:normal;color:#44557a}.pod .bigst i.on{color:var(--y)}
+.prize{background:linear-gradient(160deg,#3a2b00,#16223a);border:2px solid #6b5200;border-radius:18px;padding:14px;width:min(100%,420px)}
+.prize svg{width:220px;max-width:100%;height:110px}
+.miss{width:100%;text-align:start;background:var(--panel);border-radius:16px;padding:14px;border:2px solid var(--line)}
+.miss h3{font-size:18px;margin-bottom:6px}
+.miss li{margin:8px 0}
+.miss .c{color:var(--ok);font-weight:700}
 /* notes drawer */
-.shade{position:fixed;inset:0;background:rgba(10,15,35,.45);opacity:0;pointer-events:none;transition:opacity .2s;z-index:5}
-.drawer{position:fixed;top:0;right:0;height:100%;width:min(560px,100%);background:var(--paper);z-index:6;
-transform:translateX(102%);transition:transform .25s ease;display:flex;flex-direction:column;box-shadow:-10px 0 40px -20px rgba(0,0,0,.5)}
+.shade{position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .2s;z-index:10}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(560px,100%);background:#fffefa;color:#1b2a52;z-index:11;
+transform:translateX(102%);transition:transform .25s ease;display:flex;flex-direction:column;box-shadow:-10px 0 40px -20px #000}
 body.open .shade{opacity:1;pointer-events:auto}body.open .drawer{transform:none}
-.dh{padding:16px 18px;border-bottom:2px solid var(--line);display:flex;gap:10px;align-items:center}
+.dh{padding:12px 14px;border-bottom:2px solid #d9e3f3;display:flex;gap:10px;align-items:center}
 .dh h2{font-size:20px;flex:1}
-.dh select{font:inherit;font-size:16px;padding:8px;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink);max-width:100%}
-.x{border:0;background:var(--chip);color:var(--blue);border-radius:50%;width:44px;height:44px;font-size:22px;flex:none}
-.db{overflow-y:auto;padding:6px 20px 40px;flex:1}
-.db section{padding:16px 0;border-bottom:1px dashed var(--line);scroll-margin-top:8px}
-.db h3{font-size:19px;color:var(--blue);margin-bottom:8px}
-.db p,.db ul{margin:6px 0}.db ul{padding-inline-start:20px}.db li{margin:3px 0}
-.db .ex{background:var(--chip);border-radius:10px;padding:8px 12px;margin:8px 0;font-size:16px}
+.dh select{font:inherit;font-size:16px;padding:8px;border-radius:10px;border:2px solid #d9e3f3;background:#fff;color:#1b2a52;max-width:100%}
+.x{border:0;background:#e6ecfa;color:#1f45b5;border-radius:50%;width:44px;height:44px;font-size:22px;flex:none}
+.db{overflow-y:auto;padding:6px 18px 40px;flex:1;font-size:16px}
+.db section{padding:16px 0;border-bottom:1px dashed #d9e3f3}
+.db h3{font-size:19px;color:#1f45b5;margin-bottom:8px;font-family:Play,sans-serif}
+.db p,.db ul,.db ol{margin:6px 0}.db ul,.db ol{padding-inline-start:20px}.db li{margin:3px 0}
+.db .ex{background:#e6ecfa;border-radius:10px;padding:8px 12px;margin:8px 0}
 .db table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0}
-.db th,.db td{border:1px solid var(--line);padding:6px 8px;text-align:start;vertical-align:top}
-.db th{background:var(--chip)}
+.db th,.db td{border:1px solid #d9e3f3;padding:6px 8px;text-align:start;vertical-align:top}
+.db th{background:#e6ecfa}
 .db section.hl{animation:hl 1.4s ease}
-@keyframes hl{0%{background:var(--chip)}100%{background:transparent}}
-em.k{font-style:normal;color:var(--red);font-weight:700}
-/* results */
-.res h2{font-size:clamp(26px,4vw,36px);margin-bottom:6px}
-.big{font-family:Comfortaa,sans-serif;font-size:clamp(48px,9vw,76px);font-weight:700;color:var(--blue);line-height:1}
-.rows{display:grid;gap:8px;margin:18px 0}
-.row{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:4px 10px;align-items:center;font-size:15px}
-.row .t{grid-column:1/-1;height:9px;background:var(--line);border-radius:9px;overflow:hidden}
-.row .t i{display:block;height:100%;background:var(--ok)}
-.row .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.row button{all:unset;cursor:pointer;color:var(--blue);text-decoration:underline;text-underline-offset:3px}
-@media(max-width:600px){.page{padding:20px 14px 18px 40px;background-image:linear-gradient(90deg,transparent 26px,var(--red) 26px,var(--red) 28px,transparent 28px),repeating-linear-gradient(transparent 0 33px,var(--line) 33px 34px)}
-body{font-size:16px}.nav .btn.link{order:3;width:100%;text-align:center}}
+@keyframes hl{0%{background:#fff3c4}100%{background:transparent}}
+em.k{font-style:normal;color:#d23c32;font-weight:700}
+.back{display:inline-flex;align-items:center;min-height:40px;background:#1f5fbf;color:#fff;font-weight:700;font-size:14px;padding:0 12px;border-radius:99px;text-decoration:none;white-space:nowrap}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--y);color:#1a1300;font-weight:700;padding:10px 18px;border-radius:999px;z-index:12;box-shadow:0 6px 20px #0008;opacity:0;transition:opacity .25s;pointer-events:none}
+.toast.on{opacity:1}
+@media(max-width:600px){.lane{height:168px}.track{height:56px}.racer{width:70px;height:36px}.qcard{padding:14px}.opt{font-size:16px}.who small{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<a href="./" style="position:fixed;left:12px;bottom:12px;z-index:9999;background:#1f5fbf;color:#fff;font:700 15px/1 system-ui,sans-serif;padding:12px 16px;border-radius:99px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)">← Όλα τα κουίζ</a>
-<header class="top">
-  <div class="topin">
-    <div>
-      <h1>Διαγώνισμα Γλώσσας Ε΄ Δημοτικού</h1>
-      <p>Ενότητες 1–6 · 100 ερωτήσεις πολλαπλής επιλογής · μία σωστή απάντηση</p>
-    </div>
-    <div class="acts">
-      <button class="tbtn" id="notesBtn">Σημειώσεις θεωρίας</button>
-      <button class="tbtn ghost" id="resetBtn">Από την αρχή</button>
-    </div>
+<header class="bar"><div class="wrap">
+  <div class="barin">
+    <a href="./" class="back" aria-label="Όλα τα κουίζ">← Κουίζ</a>
+    <div class="who" id="who"></div>
+    <span class="pill" title="Αστέρια"><span class="star">★</span><span id="stars">0</span>/30</span>
+    <span class="pill" title="Νομίσματα"><span class="coin"></span><span id="coins">0</span></span>
   </div>
-  <div class="prog"><span id="progTxt">0/100</span><div class="bar"><i class="g" id="barG"></i><i class="r" id="barR"></i></div><span id="scoreTxt">Σωστές: 0</span></div>
-</header>
-
-<main>
-  <div class="page" id="view"></div>
-  <div class="mapw">
-    <h2>Όλες οι ερωτήσεις</h2>
-    <div class="legend"><span style="--c:var(--okbg)">σωστή</span><span style="--c:var(--badbg)">λάθος</span><span style="--c:var(--line)">αναπάντητη</span></div>
-    <div class="map" id="map"></div>
-  </div>
-</main>
+  <nav class="tabs" id="tabs">
+    <button class="tab" data-v="map">Πίστες</button>
+    <button class="tab" data-v="garage">Γκαράζ & Μαρίνα</button>
+    <button class="tab" data-v="team">Η ομάδα μου</button>
+    <button class="tab" data-v="notes">Σημειώσεις</button>
+  </nav>
+</div></header>
+<main class="wrap" id="main"></main>
 
 <div class="shade" id="shade"></div>
 <aside class="drawer" id="drawer" aria-label="Σημειώσεις θεωρίας">
-  <div class="dh">
-    <h2>Σημειώσεις</h2>
-    <select id="jump" aria-label="Μετάβαση σε ενότητα θεωρίας"></select>
-    <button class="x" id="closeBtn" aria-label="Κλείσιμο">×</button>
-  </div>
+  <div class="dh"><h2>Σημειώσεις</h2><select id="jump" aria-label="Μετάβαση σε θέμα"></select><button class="x" id="closeN" aria-label="Κλείσιμο">×</button></div>
   <div class="db" id="notes">
-
 <section id="n-xronos"><h3>Τρόπος έκφρασης χρόνου (και τόπου)</h3>
 <p>Το <em class="k">πότε</em> γίνεται κάτι μπορούμε να το δηλώσουμε με πολλούς τρόπους:</p>
 <ul>
@@ -316,26 +366,23 @@ body{font-size:16px}.nav .btn.link{order:3;width:100%;text-align:center}}
 </section>
   </div>
 </aside>
+<div class="toast" id="toast"></div>
 
 <script>
 {
 const T={xronos:"Έκφραση χρόνου (και τόπου)",meri:"Μέρη του λόγου",rimata:"Ρήματα",arthro:"Άρθρο",epitheta:"Επίθετα",thilyka:"Θηλυκά σε -ος",metoxes:"Μετοχές",arithm:"Αριθμητικά",ni:"Τελικό -ν",logos:"Ευθύς – πλάγιος λόγος",protaseis:"Κύριες – δευτερεύουσες",syndesi:"Σύνδεση προτάσεων",oroi:"Ρήμα – υποκείμενο – αντικείμενο",katig:"Κατηγορούμενο",frasis:"Ονοματικές – ρηματικές φράσεις",deyt:"Βουλητικές, τελικές, αποτελεσματικές",lexeis:"Σύνθετες – παράγωγες",omon:"Ομώνυμα – παρώνυμα – τονικά παρώνυμα",keimena:"Κειμενικά είδη"};
-// [θέμα, ερώτηση, [σωστή, λάθος, λάθος, λάθος], εξήγηση]
-const Q=[
-["xronos","«Χτες πήγαμε στο πάρκο να μαζέψουμε σκουπίδια.» Ποια λέξη είναι χρονικό επίρρημα;",["χτες","πάρκο","πήγαμε","σκουπίδια"],"Το «χτες» απαντά στο «πότε;» και δεν κλίνεται: είναι χρονικό επίρρημα."],
+const Q=[["xronos","«Χτες πήγαμε στο πάρκο να μαζέψουμε σκουπίδια.» Ποια λέξη είναι χρονικό επίρρημα;",["χτες","πάρκο","πήγαμε","σκουπίδια"],"Το «χτες» απαντά στο «πότε;» και δεν κλίνεται: είναι χρονικό επίρρημα."],
 ["xronos","«Όταν χτύπησε το κουδούνι, βγήκαμε στην αυλή.» Με ποιον τρόπο δηλώνεται εδώ ο χρόνος;",["Με χρονική πρόταση","Με επίθετο","Με αντικείμενο","Με επιφώνημα"],"Το «Όταν χτύπησε το κουδούνι» είναι χρονική πρόταση: αρχίζει με «όταν» και λέει πότε βγήκαμε."],
 ["xronos","«Θα φυτέψουμε δέντρα το Σάββατο.» Τι δηλώνει η φράση «το Σάββατο»;",["Χρόνο","Τόπο","Τρόπο","Αιτία"],"Απαντά στο «πότε θα φυτέψουμε;». Είναι ονοματική φράση σε αιτιατική που δηλώνει χρόνο."],
 ["xronos","Ποια φράση με πρόθεση δηλώνει χρόνο;",["από το πρωί ως το βράδυ","στο δάσος","με μεγάλη προσοχή","για τα αδέσποτα ζώα"],"«Από… ως…» δείχνει διάρκεια χρόνου. Οι άλλες δείχνουν τόπο, τρόπο και σκοπό."],
 ["xronos","«Πέρσι το καλοκαίρι ταξιδέψαμε στον Πόρο, όπου μείναμε αρκετές εβδομάδες.» Τι δηλώνει η πρόταση «όπου μείναμε αρκετές εβδομάδες»;",["Τόπο","Χρόνο","Σκοπό","Αποτέλεσμα"],"Το «όπου» εισάγει πρόταση που λέει πού μείναμε: δηλώνει τόπο. Χρόνο δηλώνουν το «Πέρσι» και το «το καλοκαίρι»."],
 ["xronos","«Της Παναγίας στο χωριό μου γίνεται ένα μεγάλο πανηγύρι.» Τι δηλώνει η φράση «Της Παναγίας»;",["Χρόνο","Τόπο","Σε ποιον ανήκει κάτι","Τρόπο"],"Η γενική «Της Παναγίας» λέει πότε γίνεται το πανηγύρι (στη γιορτή της Παναγίας): δηλώνει χρόνο. Το «στο χωριό μου» δηλώνει τόπο."],
 ["xronos","Ποια λέξη εισάγει χρονική πρόταση;",["μόλις","αλλά","ή","ώστε"],"Το «μόλις» (όπως όταν, ενώ, πριν, αφού) εισάγει χρονική πρόταση: Μόλις έφτασα, σε πήρα τηλέφωνο."],
-
 ["meri","Πόσα είναι τα μέρη του λόγου;",["Δέκα","Οκτώ","Έξι","Δώδεκα"],"Είναι 10: έξι κλιτά (άρθρο, ουσιαστικό, επίθετο, αντωνυμία, ρήμα, μετοχή) και τέσσερα άκλιτα (επίρρημα, πρόθεση, σύνδεσμος, επιφώνημα)."],
 ["meri","Ποιο από τα παρακάτω είναι άκλιτο μέρος του λόγου;",["Το επίρρημα","Το επίθετο","Η αντωνυμία","Το ουσιαστικό"],"Το επίρρημα δεν αλλάζει κατάληξη (εδώ, χτες, καλά). Τα άλλα κλίνονται."],
 ["meri","«Ουφ! Τελείωσα επιτέλους την εργασία.» Τι μέρος του λόγου είναι το «Ουφ»;",["Επιφώνημα","Επίρρημα","Σύνδεσμος","Πρόθεση"],"Το «ουφ» εκφράζει συναίσθημα (ανακούφιση): είναι επιφώνημα."],
 ["meri","«Το σκυλάκι κοιμάται κάτω από το τραπέζι.» Τι μέρος του λόγου είναι το «κάτω»;",["Επίρρημα","Πρόθεση","Επίθετο","Ρήμα"],"Το «κάτω» δηλώνει τόπο και δεν κλίνεται: είναι τοπικό επίρρημα. Το «από» είναι η πρόθεση."],
 ["meri","Σε ποια σειρά όλες οι λέξεις είναι κλιτές;",["σπίτι, ωραίος, τρέχω","γρήγορα, και, σε","πάνω, ψηλός, ή","αχ, φίλος, με"],"Ουσιαστικό, επίθετο και ρήμα κλίνονται. Στις άλλες σειρές υπάρχουν επιρρήματα, σύνδεσμοι, προθέσεις ή επιφωνήματα, που είναι άκλιτα."],
-
 ["rimata","«Η Μαρία έγραφε όλο το απόγευμα.» Σε ποιον χρόνο είναι το ρήμα;",["Παρατατικό","Αόριστο","Ενεστώτα","Παρακείμενο"],"«Έγραφα» = παρατατικός: κάτι γινόταν συνεχώς στο παρελθόν."],
 ["rimata","«Έχουμε μαζέψει όλα τα σκουπίδια.» Σε ποιον χρόνο είναι το ρήμα;",["Παρακείμενο","Υπερσυντέλικο","Αόριστο","Συντελεσμένο μέλλοντα"],"«Έχω + μαζέψει» = παρακείμενος. Ο υπερσυντέλικος θα ήταν «είχαμε μαζέψει»."],
 ["rimata","«Θα έχω τελειώσει τα μαθήματα ως τις πέντε.» Σε ποιον χρόνο είναι το ρήμα;",["Συντελεσμένο μέλλοντα","Στιγμιαίο μέλλοντα","Εξακολουθητικό μέλλοντα","Παρακείμενο"],"«Θα έχω + τελειώσει» = συντελεσμένος μέλλοντας: κάτι θα έχει ολοκληρωθεί στο μέλλον."],
@@ -346,21 +393,17 @@ const Q=[
 ["rimata","«Κάθε πρωί ποτίζω τα λουλούδια.» Τι ποιόν ενέργειας έχει το ρήμα;",["Εξακολουθητικό (συνεχές)","Στιγμιαίο","Συντελεσμένο","Δεν έχει ποιόν ενέργειας"],"Η πράξη επαναλαμβάνεται κάθε μέρα: εξακολουθητικό ποιόν ενέργειας."],
 ["rimata","«Χτες πότισα τα λουλούδια.» Τι ποιόν ενέργειας έχει το ρήμα;",["Στιγμιαίο","Εξακολουθητικό","Συντελεσμένο","Μελλοντικό"],"Ο αόριστος «πότισα» δείχνει πράξη που έγινε μία φορά: στιγμιαίο ποιόν ενέργειας."],
 ["rimata","«Ας προσέχουμε όλοι τα αδέσποτα ζώα.» Σε ποια έγκλιση είναι το ρήμα και τι δηλώνει;",["Υποτακτική – προτροπή","Οριστική – κάτι βέβαιο","Προστακτική – εντολή","Υποτακτική – σκοπό"],"Με το «ας» + υποτακτική δηλώνουμε προτροπή ή παραχώρηση: «Ας πάμε βόλτα τον σκύλο»."],
-
 ["arthro","Ποιο από τα παρακάτω είναι αόριστο άρθρο;",["μια","η","το","οι"],"Αόριστο άρθρο: ένας, μια/μία, ένα. Τα ο, η, το, οι είναι οριστικά."],
 ["arthro","«Είδα ένα σκυλί στον δρόμο.» Το αόριστο άρθρο «ένα» δείχνει ότι:",["Μιλάμε για κάποιο σκυλί, όχι για συγκεκριμένο","Το σκυλί είναι γνωστό σε όλους","Τα σκυλιά ήταν πολλά","Το σκυλί είναι δικό μου"],"Το αόριστο άρθρο χρησιμοποιείται για κάτι άγνωστο ή όχι συγκεκριμένο."],
 ["arthro","Το αόριστο άρθρο έχει:",["Μόνο ενικό αριθμό","Μόνο πληθυντικό αριθμό","Ενικό και πληθυντικό","Μόνο ονομαστική"],"Λέμε «ένα παιδί», αλλά στον πληθυντικό απλώς «παιδιά». Το αόριστο άρθρο έχει μόνο ενικό."],
-
 ["epitheta","Το επίθετο συμφωνεί με το ουσιαστικό που προσδιορίζει σε:",["γένος, αριθμό και πτώση","μόνο γένος","χρόνο και φωνή","μόνο πτώση"],"Π.χ. το ψηλ-ό δέντρ-ο, οι ψηλ-οί άνθρωπ-οι: ίδιο γένος, αριθμός και πτώση."],
 ["epitheta","Ποιος είναι ο συγκριτικός βαθμός του «καλός»;",["καλύτερος","καλότερος","καλότατος","πιο καλύτερος"],"Ανώμαλο επίθετο: καλός → καλύτερος → άριστος. Το «πιο καλύτερος» είναι λάθος (διπλή σύγκριση)."],
 ["epitheta","Ποια φράση είναι σωστή;",["οι βαθιές λίμνες","οι βαθείς λίμνες","οι βαθύς λίμνες","οι βαθειές λίμνες"],"Βαθύς, βαθιά, βαθύ → πληθυντικός θηλυκού: βαθιές (με -ι-)."],
 ["epitheta","«Ο ελέφαντας είναι το πιο μεγάλο ζώο της στεριάς.» Σε ποιον βαθμό είναι το επίθετο;",["Σχετικό υπερθετικό","Απόλυτο υπερθετικό","Συγκριτικό","Θετικό"],"«Το πιο μεγάλο» από όλα τα ζώα = σχετικός υπερθετικός (συγκρίνεται με μια ομάδα)."],
-
 ["thilyka","Ποιο ουσιαστικό είναι θηλυκό σε -ος;",["η είσοδος","ο δρόμος","ο ουρανός","ο λόγος"],"Η είσοδος λήγει σε -ος, αλλά παίρνει θηλυκό άρθρο."],
 ["thilyka","Ποια είναι η γενική ενικού του «η μέθοδος»;",["της μεθόδου","της μέθοδος","της μεθόδης","της μέθοδου"],"Κλίνεται σαν αρσενικό σε -ος: της μεθόδου (ο τόνος κατεβαίνει)."],
 ["thilyka","Ποια φράση είναι σωστή;",["η κεντρική λεωφόρος","ο κεντρικός λεωφόρος","η κεντρικός λεωφόρος","το κεντρικό λεωφόρο"],"Η λεωφόρος είναι θηλυκό, άρα και το επίθετο μπαίνει σε θηλυκό: κεντρική."],
 ["thilyka","Ποια είναι η αιτιατική πληθυντικού του «η παράγραφος»;",["τις παραγράφους","τους παραγράφους","τις παράγραφες","τις παραγράφες"],"Κατάληξη όπως στα αρσενικά (-ους) αλλά με θηλυκό άρθρο: τις παραγράφους."],
-
 ["metoxes","Ποια λέξη είναι μετοχή ενεργητικής φωνής;",["τρέχοντας","έτρεξα","τρέχω","τρεχάλα"],"Η μετοχή ενεργητικού ενεστώτα λήγει σε -οντας/-ώντας: τρέχοντας."],
 ["metoxes","Ποια λέξη είναι μετοχή παθητικού παρακειμένου;",["κλεισμένος","κλείνοντας","κλείνω","κλειστά"],"Λήγει σε -μένος, -μένη, -μένο: κλεισμένος."],
 ["metoxes","Ποια είναι η μετοχή παθητικού ενεστώτα του ρήματος «αυξάνομαι»;",["αυξανόμενος","αυξημένος","αυξάνοντας","αυξανούμενος"],"Αυξάνομαι → αυξανόμενος (-όμενος). Το «αυξημένος» είναι μετοχή παρακειμένου."],
@@ -368,145 +411,327 @@ const Q=[
 ["metoxes","Η μετοχή σε -οντας / -ώντας είναι:",["άκλιτη","κλιτή σε τρία γένη","κλιτή μόνο στον πληθυντικό","πάντα αντικείμενο"],"Δεν αλλάζει ποτέ μορφή: «τρέχοντας» λέμε για όλους."],
 ["metoxes","Ποια γραφή είναι σωστή;",["περπατώντας","περπατόντας","περπάτωντας","περπατόνας"],"Το «περπατώ» τονίζεται στη λήγουσα, άρα παίρνει -ώντας με ωμέγα."],
 ["metoxes","«Τα βρεγμένα ρούχα στέγνωσαν στον ήλιο.» Πώς λειτουργεί η μετοχή «βρεγμένα»;",["Σαν επίθετο που προσδιορίζει το «ρούχα»","Σαν ρήμα της πρότασης","Σαν επίρρημα","Σαν αντικείμενο"],"Η μετοχή σε -μένος κλίνεται και περιγράφει το ουσιαστικό, όπως ένα επίθετο."],
-
 ["arithm","Ποιο είναι τακτικό αριθμητικό;",["εικοστός όγδοος","είκοσι οκτώ","δεκάδα","διπλός"],"Τα τακτικά δείχνουν σειρά: πρώτος, δεύτερος, εικοστός όγδοος."],
 ["arithm","Πώς διαβάζεται σωστά η «28η Οκτωβρίου»;",["η εικοστή όγδοη Οκτωβρίου","η είκοσι οκτώ Οκτωβρίου","ο εικοστός όγδοος Οκτωβρίου","η εικοσιοχτώ Οκτωβρίου"],"Το «η» μετά τον αριθμό δείχνει τακτικό θηλυκού (η ημέρα): εικοστή όγδοη."],
 ["arithm","Ποια φράση είναι σωστή;",["τέσσερις μαθήτριες","τέσσερα μαθήτριες","τέσσερεις μαθήτριες","τέσσερες μαθήτριες"],"Αρσενικό/θηλυκό: τέσσερις (με -ις). Ουδέτερο: τέσσερα."],
 ["arithm","Ποιο είναι απόλυτο αριθμητικό;",["εκατό","εκατοστός","εκατοντάδα","εκατονταπλάσιος"],"Τα απόλυτα απαντούν στο «πόσα;»: εκατό. Το εκατοστός είναι τακτικό και η εκατοντάδα περιληπτικό."],
-
 ["ni","Ποια φράση είναι γραμμένη σωστά;",["δεν πάω","δε κάνω","μην φωνάζεις","την βάρκα"],"Το -ν μένει πριν από π: δεν πάω. Πριν από κ χρειάζεται (δεν κάνω), ενώ πριν από φ και β φεύγει (μη φωνάζεις, τη βάρκα)."],
 ["ni","Ποια φράση είναι γραμμένη σωστά;",["στην Αθήνα","στη Αθήνα","τη ομάδα","μη ανησυχείς"],"Πριν από φωνήεν το -ν μένει: στην Αθήνα, την ομάδα, μην ανησυχείς."],
 ["ni","Το αρσενικό άρθρο «τον» γράφεται:",["πάντα με -ν","μόνο πριν από φωνήεν","ποτέ με -ν","μόνο πριν από κ, π, τ"],"Το «τον» κρατά πάντα το -ν για να ξεχωρίζει από το ουδέτερο «το»: τον λαγό, τον Νίκο."],
 ["ni","Ποια φράση είναι λάθος;",["τη πόλη","την πόλη","τη θάλασσα","την ομάδα"],"Πριν από π το -ν πρέπει να μείνει: την πόλη. Άρα το «τη πόλη» είναι λάθος."],
 ["ni","Ποια φράση είναι γραμμένη σωστά;",["Μην τσακώνεστε!","Μη τσακώνεστε!","Μιν τσακώνεστε!","Μήν τσακώνεστε!"],"Πριν από τσ το -ν μένει. Το «μην» είναι μονοσύλλαβο και δεν τονίζεται."],
-
 ["logos","«Ο δάσκαλος είπε: “Αύριο θα πάμε εκδρομή.”» Τι είδους λόγος είναι;",["Ευθύς λόγος","Πλάγιος λόγος","Περιγραφή","Ερώτηση"],"Τα λόγια μεταφέρονται ακριβώς, μέσα σε εισαγωγικά: ευθύς λόγος."],
 ["logos","Ποιος είναι ο πλάγιος λόγος του: «Η Ελένη είπε: “Είμαι κουρασμένη.”»;",["Η Ελένη είπε ότι είναι κουρασμένη.","Η Ελένη είπε ότι είμαι κουρασμένη.","Η Ελένη είπε «είναι κουρασμένη».","Η Ελένη είναι κουρασμένη, είπε."],"Στον πλάγιο λόγο μπαίνει το «ότι», φεύγουν τα εισαγωγικά και το α΄ πρόσωπο γίνεται γ΄ (είμαι → είναι)."],
 ["logos","Ποιος είναι ο πλάγιος λόγος του: «Ο Νίκος ρώτησε τη Μαρία: “Θα έρθεις;”»;",["Ο Νίκος ρώτησε τη Μαρία αν θα έρθει.","Ο Νίκος ρώτησε τη Μαρία ότι θα έρθει;","Ο Νίκος ρώτησε τη Μαρία αν θα έρθεις.","Ο Νίκος ρώτησε τη Μαρία θα έρθεις;"],"Η ερώτηση γίνεται με «αν», φεύγει το ερωτηματικό και το «έρθεις» γίνεται «έρθει» (μιλάμε για τη Μαρία)."],
 ["logos","Πώς ξεχωρίζουμε τον ευθύ λόγο σε ένα κείμενο;",["Από τα εισαγωγικά ή την παύλα","Από τον σύνδεσμο «ότι»","Από το ότι γράφεται πάντα σε γ΄ πρόσωπο","Από το ότι δεν έχει σημεία στίξης"],"Ο ευθύς λόγος μπαίνει σε εισαγωγικά « » ή μετά από παύλα. Το «ότι» ανήκει στον πλάγιο λόγο."],
 ["logos","Πώς γίνεται στον πλάγιο λόγο: «Η μαμά μού είπε: “Κλείσε το παράθυρο!”»;",["Η μαμά μού είπε να κλείσω το παράθυρο.","Η μαμά μού είπε ότι κλείσε το παράθυρο.","Η μαμά μού είπε κλείσε το παράθυρο.","Η μαμά μού είπε αν κλείσω το παράθυρο."],"Η εντολή (προστακτική) γίνεται «να» + υποτακτική: να κλείσω."],
-
 ["protaseis","Κύρια πρόταση λέγεται αυτή που:",["έχει νόημα και στέκεται μόνη της","αρχίζει πάντα με «ότι»","εξαρτάται από άλλη πρόταση","δεν έχει ρήμα"],"Η κύρια πρόταση είναι ανεξάρτητη. Η δευτερεύουσα εξαρτάται από την κύρια."],
 ["protaseis","«Έμεινα σπίτι, γιατί έβρεχε.» Ποια είναι η δευτερεύουσα πρόταση;",["γιατί έβρεχε","Έμεινα σπίτι","Και οι δύο","Καμία"],"Το «γιατί έβρεχε» δεν στέκεται μόνο του: εξηγεί την κύρια «Έμεινα σπίτι»."],
 ["protaseis","Πόσες προτάσεις έχει η περίοδος: «Ξύπνησα, ντύθηκα και έφυγα για το σχολείο.»;",["Τρεις","Δύο","Μία","Τέσσερις"],"Τρία ρήματα (ξύπνησα, ντύθηκα, έφυγα) = τρεις προτάσεις."],
 ["protaseis","«Όταν φτάσαμε στο Πολυτεχνείο, αφήσαμε λουλούδια.» Ποια είναι η κύρια πρόταση;",["αφήσαμε λουλούδια","Όταν φτάσαμε στο Πολυτεχνείο","στο Πολυτεχνείο","λουλούδια"],"Το «αφήσαμε λουλούδια» στέκεται μόνο του. Το «Όταν φτάσαμε…» είναι δευτερεύουσα χρονική."],
-
 ["syndesi","«Διάβασα και μετά έπαιξα.» Πώς συνδέονται οι προτάσεις;",["Παρατακτικά, συμπλεκτικά","Παρατακτικά, αντιθετικά","Παρατακτικά, διαζευκτικά","Υποτακτικά"],"Ο σύνδεσμος «και» ενώνει ισότιμες προτάσεις: συμπλεκτική σύνδεση."],
 ["syndesi","«Ήθελα να βγω έξω, αλλά έβρεχε.» Πώς συνδέονται οι προτάσεις;",["Αντιθετικά","Συμπλεκτικά","Διαζευκτικά","Ασύνδετα"],"Το «αλλά» δείχνει αντίθεση: αντιθετική σύνδεση."],
 ["syndesi","«Θα έρθεις μαζί μας ή θα μείνεις;» Πώς συνδέονται οι προτάσεις;",["Διαζευκτικά","Αντιθετικά","Συμπλεκτικά","Υποτακτικά"],"Το «ή» δείχνει επιλογή ανάμεσα σε δύο: διαζευκτική σύνδεση."],
 ["syndesi","«Μπήκα, κάθισα, άνοιξα το βιβλίο.» Πώς συνδέονται οι προτάσεις;",["Με ασύνδετο σχήμα","Συμπλεκτικά","Υποτακτικά","Διαζευκτικά"],"Δεν υπάρχει σύνδεσμος, μόνο κόμματα: ασύνδετο σχήμα."],
 ["syndesi","«Χάρηκα πολύ, επειδή ήρθες.» Πώς συνδέονται οι προτάσεις;",["Με υπόταξη","Με παράταξη","Με ασύνδετο σχήμα","Διαζευκτικά"],"Η δευτερεύουσα «επειδή ήρθες» εξαρτάται από την κύρια: υπόταξη."],
-
 ["oroi","«Τα παιδιά φύτεψαν δέντρα στην αυλή.» Ποιο είναι το υποκείμενο;",["τα παιδιά","δέντρα","φύτεψαν","στην αυλή"],"Ποιοι φύτεψαν; Τα παιδιά → υποκείμενο."],
 ["oroi","«Η γάτα κυνηγά το ποντίκι.» Ποιο είναι το αντικείμενο;",["το ποντίκι","η γάτα","κυνηγά","Δεν υπάρχει αντικείμενο"],"Τι κυνηγά η γάτα; Το ποντίκι → αντικείμενο."],
 ["oroi","Σε ποια πτώση βρίσκεται συνήθως το υποκείμενο;",["Ονομαστική","Αιτιατική","Γενική","Κλητική"],"Το υποκείμενο μπαίνει σε ονομαστική (ο σκύλος, η γάτα, τα παιδιά)."],
 ["oroi","Ποια πρόταση δεν έχει αντικείμενο;",["Ο σκύλος κοιμάται.","Ο σκύλος τρώει το φαγητό του.","Η Άννα ταΐζει τη γάτα.","Βλέπω τα πουλιά."],"Το «κοιμάται» δεν παίρνει αντικείμενο: δεν ρωτάμε «κοιμάται τι;»."],
 ["oroi","«Μου άρεσε πολύ η ταινία.» Ποιο είναι το υποκείμενο;",["η ταινία","μου","άρεσε","εγώ"],"Ποιο άρεσε; Η ταινία → υποκείμενο (σε ονομαστική)."],
 ["oroi","«Διαβάζουμε ιστορία.» Ποιο είναι το υποκείμενο;",["Εννοείται το «εμείς»","ιστορία","διαβάζουμε","Δεν έχει υποκείμενο"],"Η κατάληξη -ουμε δείχνει α΄ πληθυντικό: εννοείται το υποκείμενο «εμείς». Το «ιστορία» είναι αντικείμενο."],
-
 ["katig","«Ο σκύλος είναι πιστός.» Ποιο είναι το κατηγορούμενο;",["πιστός","ο σκύλος","είναι","Δεν έχει κατηγορούμενο"],"Μετά το συνδετικό «είναι», το «πιστός» λέει πώς είναι το υποκείμενο."],
 ["katig","Ποιο είναι συνδετικό ρήμα;",["γίνομαι","τρέχω","γράφω","τρώω"],"Συνδετικά ρήματα: είμαι, γίνομαι, φαίνομαι, μοιάζω, λέγομαι, εκλέγομαι, θεωρούμαι."],
 ["katig","«Η Σοφία εκλέχτηκε πρόεδρος της τάξης.» Ποιο είναι το κατηγορούμενο;",["πρόεδρος","η Σοφία","της τάξης","εκλέχτηκε"],"Το «εκλέγομαι» είναι συνδετικό και το «πρόεδρος» λέει τι έγινε η Σοφία."],
 ["katig","Σε ποια πρόταση υπάρχει κατηγορούμενο;",["Ο ουρανός φαίνεται συννεφιασμένος.","Ο ουρανός έχει σύννεφα.","Είδα τον ουρανό.","Κοιτάζω ψηλά."],"Το «φαίνομαι» είναι συνδετικό ρήμα και το «συννεφιασμένος» είναι κατηγορούμενο."],
-
 ["frasis","Ποια είναι ονοματική φράση;",["το μεγάλο πράσινο πάρκο","τρέχω γρήγορα","παίζει μπάλα","θα φύγουμε νωρίς"],"Κέντρο της είναι το ουσιαστικό «πάρκο»: ονοματική φράση. Οι άλλες έχουν κέντρο ρήμα."],
 ["frasis","Ποιο είναι το κέντρο της ονοματικής φράσης «η όμορφη πλατεία της γειτονιάς»;",["πλατεία","όμορφη","γειτονιάς","η"],"Όλες οι λέξεις περιγράφουν την «πλατεία»: αυτή είναι το κέντρο."],
 ["frasis","Ποια είναι ρηματική φράση;",["διαβάζει προσεκτικά το βιβλίο","το προσεκτικό παιδί","ένα καινούργιο βιβλίο","οι καλοί μου φίλοι"],"Κέντρο της είναι το ρήμα «διαβάζει»: ρηματική φράση."],
 ["frasis","Η ρηματική φράση έχει για κέντρο:",["ένα ρήμα","ένα ουσιαστικό","ένα επίθετο","ένα άρθρο"],"Ρηματική φράση = ρήμα + ό,τι το συμπληρώνει (αντικείμενο, επιρρήματα)."],
-
 ["deyt","«Θέλω να γίνω κτηνίατρος.» Τι είδους πρόταση είναι το «να γίνω κτηνίατρος»;",["Βουλητική","Τελική","Αποτελεσματική","Κύρια"],"Συμπληρώνει το «θέλω» και δείχνει επιθυμία: βουλητική."],
 ["deyt","«Πήγα στη βιβλιοθήκη για να δανειστώ ένα βιβλίο.» Τι είδους πρόταση είναι το «για να δανειστώ ένα βιβλίο»;",["Τελική","Βουλητική","Αποτελεσματική","Χρονική"],"Δείχνει τον σκοπό (γιατί πήγα;) και αρχίζει με «για να»: τελική."],
 ["deyt","«Έτρεξε τόσο γρήγορα, ώστε κέρδισε τον αγώνα.» Τι είδους πρόταση είναι το «ώστε κέρδισε τον αγώνα»;",["Αποτελεσματική","Τελική","Βουλητική","Αιτιολογική"],"«Τόσο… ώστε» δείχνει το αποτέλεσμα του γρήγορου τρεξίματος: αποτελεσματική."],
 ["deyt","Με ποια λέξη εισάγονται συνήθως οι αποτελεσματικές προτάσεις;",["ώστε (να)","για να","επειδή","όταν"],"Αποτελεσματικές: ώστε, ώστε να, που (συχνά μετά από τόσο, έτσι)."],
 ["deyt","«Ελπίζω να έρθεις στη γιορτή μου.» Τι είδους πρόταση είναι το «να έρθεις στη γιορτή μου»;",["Βουλητική","Τελική","Αποτελεσματική","Ευθύς λόγος"],"Συμπληρώνει το ρήμα «ελπίζω»: βουλητική."],
 ["deyt","«Μιλούσε τόσο σιγά, που δεν τον άκουγε κανείς.» Τι είδους πρόταση είναι το «που δεν τον άκουγε κανείς»;",["Αποτελεσματική","Τελική","Βουλητική","Κύρια"],"«Τόσο… που» δείχνει τι συνέβη ως αποτέλεσμα: αποτελεσματική."],
-
 ["lexeis","Ποια λέξη είναι σύνθετη;",["ανεμόμυλος","ψαράς","σπιτάκι","γραφείο"],"Άνεμος + μύλος = ανεμόμυλος (δύο λέξεις). Οι άλλες είναι παράγωγες."],
 ["lexeis","Ποια λέξη είναι παράγωγη;",["ψαράς","αγριόγατα","καλημέρα","ασπρόμαυρος"],"Ψάρι + κατάληξη -άς = ψαράς (παράγωγη). Οι άλλες ενώνουν δύο λέξεις."],
 ["lexeis","Από ποιες λέξεις αποτελείται η σύνθετη λέξη «αγριολούλουδο»;",["άγριος + λουλούδι","αγρός + λουλούδι","άγριος + λούζω","αγρότης + λουλούδι"],"Αγριολούλουδο = λουλούδι που φυτρώνει άγριο, μόνο του στη φύση."],
 ["lexeis","Ποιο είναι υποκοριστικό (παράγωγο) του «σπίτι»;",["σπιτάκι","σπιταρόνα","σπιτικός","νοικοκυριό"],"Το -άκι δείχνει κάτι μικρό: σπιτάκι. Το «σπιταρόνα» είναι μεγεθυντικό."],
 ["lexeis","Η λέξη «χαρτοπετσέτα» είναι:",["σύνθετη","παράγωγη","υποκοριστικό","απλή"],"Χαρτί + πετσέτα = χαρτοπετσέτα: σύνθετη."],
-
 ["omon","Ποιο ζευγάρι είναι ομώνυμα (ομόηχα): ίδια προφορά, άλλη γραφή και σημασία;",["τοίχος – τείχος","θέμα – θέαμα","σπίτι – σπιτάκι","γράφω – έγραψα"],"Τοίχος (του σπιτιού) και τείχος (της πόλης) ακούγονται ίδια, αλλά γράφονται και σημαίνουν διαφορετικά."],
 ["omon","Πώς λέγονται οι λέξεις «κόμμα – κώμα»;",["Ομώνυμα (ομόηχα)","Παρώνυμα","Τονικά παρώνυμα","Συνώνυμα"],"Προφέρονται ακριβώς ίδια, αλλά γράφονται διαφορετικά και σημαίνουν άλλο: ομώνυμα (ομόηχα)."],
 ["omon","Συμπλήρωσε σωστά: «Κλ…νω την πόρτα πριν φύγω.»",["κλείνω","κλίνω","κλύνω","κλήνω"],"Κλείνω = σφαλίζω (πόρτα). Κλίνω = αλλάζω τις καταλήξεις μιας λέξης."],
 ["omon","Πώς λέγονται οι λέξεις «γέρος – γερός»;",["Τονικά παρώνυμα","Ομώνυμα (ομόηχα)","Παρώνυμα","Αντώνυμα"],"Έχουν τα ίδια γράμματα και διαφέρουν μόνο στον τόνο: τονικά παρώνυμα. Γέρος = ηλικιωμένος, γερός = δυνατός."],
 ["omon","Πώς λέγονται οι λέξεις «ήμερος – ήρεμος»;",["Παρώνυμα","Ομώνυμα (ομόηχα)","Τονικά παρώνυμα","Συνώνυμα"],"Μοιάζουν στην προφορά αλλά δεν ακούγονται ίδια (αλλάζουν θέση τα γράμματα): παρώνυμα. Ήμερος = όχι άγριος, ήρεμος = γαλήνιος."],
 ["omon","Ποιο ζευγάρι είναι παρώνυμα;",["θέμα – θέαμα","λύρα – λίρα","χαρά – λύπη","μεγάλος – τεράστιος"],"Θέμα και θέαμα μοιάζουν πολύ αλλά σημαίνουν άλλο. Λύρα – λίρα είναι ομώνυμα (ομόηχα), χαρά – λύπη αντώνυμα, μεγάλος – τεράστιος συνώνυμα."],
-
 ["keimena","Ποιο είναι το βασικό χαρακτηριστικό της αφήγησης;",["Εξιστορεί γεγονότα με χρονική σειρά","Λέει μόνο πώς είναι ένα αντικείμενο","Ξεκινά πάντα με προσφώνηση","Δεν έχει πρόσωπα"],"Η αφήγηση λέει τι έγινε, με τη σειρά: αρχή, εξέλιξη, τέλος."],
 ["keimena","«___ ετοιμάσαμε τα πράγματά μας. ___ ανεβήκαμε στο καράβι.» Ποιες λέξεις ταιριάζουν σε αυτή την αφήγηση;",["Στην αρχή … Ύστερα","Δεξιά … Πάνω","Μπροστά … Στο βάθος","Γύρω … Στο μπαλκόνι"],"Η αφήγηση χρειάζεται λέξεις χρόνου που δείχνουν τη σειρά των γεγονότων (στην αρχή, ύστερα, ξαφνικά, στο τέλος). Οι λέξεις τόπου ταιριάζουν στην περιγραφή."],
 ["keimena","Σε μια περιγραφή χρησιμοποιούμε κυρίως πολλά:",["επίθετα","επιφωνήματα","αριθμητικά","ερωτηματικά"],"Τα επίθετα δείχνουν πώς είναι κάτι: χρώμα, μέγεθος, σχήμα. Χρειάζονται και λέξεις τόπου (δεξιά, μπροστά, στο βάθος)."],
 ["keimena","Ποια φράση είναι αποχαιρετισμός σε φιλική επιστολή;",["Με πολλή αγάπη, Γιώργος","Αγαπητή μου Άννα,","Αθήνα, 3 Νοεμβρίου 2026","Σου γράφω για να σου πω τα νέα μου."],"Ο αποχαιρετισμός και η υπογραφή μπαίνουν στο τέλος. Οι άλλες είναι προσφώνηση, τόπος/ημερομηνία και αρχή του κυρίως θέματος."],
 ["keimena","Πού γράφουμε συνήθως τον τόπο και την ημερομηνία σε μια επιστολή;",["Πάνω δεξιά, στην αρχή","Στο τέλος, κάτω αριστερά","Μετά την υπογραφή","Στη μέση του κυρίως θέματος"],"Τόπος και ημερομηνία μπαίνουν πρώτα, πάνω δεξιά: π.χ. «Πειραιάς, 5 Δεκεμβρίου 2026»."],
-["keimena","«Το σπίτι της γιαγιάς ήταν πέτρινο, με μπλε παράθυρα και μια ψηλή καμινάδα.» Τι κειμενικό είδος είναι;",["Περιγραφή","Αφήγηση","Επιστολή","Διάλογος"],"Δεν λέει τι έγινε, αλλά πώς ήταν το σπίτι: περιγραφή."]
-];
-const N=Q.length,L="ΑΒΓΔ",KEY="gl5-diag-v2";
-let st;
-const fresh=()=>({cur:0,ans:Array(N).fill(null),ord:Q.map(q=>shuf([0,1,2,3]))});
-function shuf(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-try{st=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-if(!st||!st.ans||st.ans.length!==N)st=fresh();
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+["keimena","«Το σπίτι της γιαγιάς ήταν πέτρινο, με μπλε παράθυρα και μια ψηλή καμινάδα.» Τι κειμενικό είδος είναι;",["Περιγραφή","Αφήγηση","Επιστολή","Διάλογος"],"Δεν λέει τι έγινε, αλλά πώς ήταν το σπίτι: περιγραφή."]];
+const L="ΑΒΓΔ",KEY="gl5-agonas-v1";
 const $=id=>document.getElementById(id);
-const view=$("view"),map=$("map");
-const done=()=>st.ans.filter(a=>a!==null).length;
-const right=()=>st.ans.filter(a=>a===0).length;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
 
+/* ---------- vehicles ---------- */
+const W=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#151a24"/><circle cx="${x}" cy="${y}" r="${r*.45}" fill="#b8c2cf"/>`;
+const G="#9fd3ff",D="#1d232f";
+const VEH={
+ kart:{t:'car',n:'Καρτ',a:[62,38],d:c=>`<path d="M14 40 L30 31 L80 31 L102 37 L106 44 L14 44Z" fill="${c}"/><rect x="40" y="25" width="22" height="8" rx="3" fill="${D}"/><circle cx="52" cy="21" r="8" fill="#fff"/><rect x="52" y="17" width="8" height="5" rx="2" fill="${D}"/>${W(28,46,9)}${W(92,46,9)}`},
+ rally:{t:'car',n:'Αυτοκίνητο ράλι',a:[62,33],d:c=>`<path d="M8 42 L10 30 Q14 26 26 25 L40 13 Q44 11 50 11 L78 11 Q84 11 88 17 L98 25 Q110 27 112 34 L112 42Z" fill="${c}"/><path d="M44 15 L76 15 L84 25 L38 25Z" fill="${G}"/><rect x="60" y="15" width="3" height="10" fill="${c}"/>${W(30,44,10)}${W(90,44,10)}`},
+ jeep:{t:'car',n:'Τζιπ 4x4',a:[66,32],d:c=>`<path d="M8 42 L8 22 L20 22 L26 7 L84 7 L86 22 L110 24 L112 42Z" fill="${c}"/><path d="M30 11 L56 11 L56 21 L27 21Z" fill="${G}"/><path d="M60 11 L81 11 L82 21 L60 21Z" fill="${G}"/><rect x="4" y="24" width="6" height="14" rx="2" fill="${D}"/>${W(28,44,13)}${W(92,44,13)}`},
+ sport:{t:'car',n:'Σπορ αυτοκίνητο',a:[64,33],d:c=>`<path d="M5 40 Q7 31 20 29 L44 21 Q60 15 80 19 L104 29 Q115 32 115 40Z" fill="${c}"/><path d="M48 23 Q60 18 74 21 L84 28 L44 28Z" fill="${G}"/><rect x="6" y="24" width="12" height="3" rx="1" fill="${D}"/>${W(28,42,9.5)}${W(94,42,9.5)}`},
+ f1:{t:'car',n:'Μονοθέσιο',a:[84,37],d:c=>`<rect x="2" y="20" width="10" height="4" fill="${D}"/><rect x="6" y="22" width="3" height="14" fill="${D}"/><path d="M6 36 L24 33 L46 33 L54 25 L70 25 L76 33 L104 34 L118 38 L118 42 L6 42Z" fill="${c}"/><rect x="108" y="40" width="12" height="4" fill="${D}"/><circle cx="62" cy="24" r="6.5" fill="#fff"/><rect x="62" y="21" width="6" height="4" rx="1" fill="${D}"/>${W(24,42,11)}${W(98,42,11)}`},
+ amph:{t:'both',n:'Αμφίβιο όχημα',a:[64,30],d:c=>`<path d="M10 40 L10 22 L24 20 L30 8 L80 8 L86 20 L108 24 Q116 30 110 40Z" fill="${c}"/><path d="M34 12 L76 12 L80 20 L32 20Z" fill="${G}"/><path d="M2 36 L8 32 L8 44Z" fill="${D}"/><path d="M10 38 L112 38" stroke="#fff" stroke-width="2" stroke-dasharray="6 5"/>${W(32,44,11)}${W(88,44,11)}`},
+ dinghy:{t:'boat',n:'Φουσκωτό',a:[66,35],d:c=>`<rect x="2" y="20" width="9" height="20" rx="2" fill="${D}"/><path d="M12 28 Q6 28 6 35 Q6 44 18 44 L96 44 Q110 44 112 34 L112 28Z" fill="${c}"/><path d="M14 28 L108 28" stroke="#0004" stroke-width="3"/><circle cx="40" cy="20" r="7" fill="#fff"/><rect x="40" y="17" width="7" height="4" rx="1" fill="${D}"/>`},
+ sail:{t:'boat',n:'Ιστιοφόρο',a:[60,39],d:c=>`<path d="M8 33 L114 33 Q106 46 88 46 L22 46 Q12 44 8 33Z" fill="${c}"/><rect x="59" y="3" width="2.5" height="31" fill="${D}"/><path d="M63 4 L63 31 L100 31Z" fill="#fff"/><path d="M57 9 L57 31 L32 31Z" fill="#e8eef9"/>`},
+ speed:{t:'boat',n:'Ταχύπλοο',a:[30,38],d:c=>`<path d="M6 30 L96 30 Q116 32 116 37 L104 46 L14 46 Q6 42 6 30Z" fill="${c}"/><path d="M44 30 L56 19 L76 19 L80 30Z" fill="${G}"/><path d="M10 38 L108 38" stroke="#fff" stroke-width="2.5"/>`},
+ jetski:{t:'boat',n:'Jet ski',a:[78,38],d:c=>`<path d="M14 34 Q12 44 28 44 L92 44 Q108 44 112 36 L82 30 L62 30 L54 24 L42 24 L36 34Z" fill="${c}"/><rect x="40" y="10" width="10" height="16" rx="4" fill="${D}"/><circle cx="46" cy="8" r="6.5" fill="#fff"/><rect x="47" y="5" width="6" height="4" rx="1" fill="${D}"/><path d="M50 18 L66 22" stroke="${D}" stroke-width="4" stroke-linecap="round"/>`},
+ offshore:{t:'boat',n:'Σκάφος offshore',a:[86,39],d:c=>`<path d="M2 31 L100 31 Q119 33 119 37 L108 46 L8 46Z" fill="${c}"/><path d="M2 38 L112 38" stroke="#0005" stroke-width="3"/><path d="M38 31 L47 20 L70 20 L73 31Z" fill="${G}"/><rect x="8" y="22" width="16" height="9" rx="2" fill="${D}"/>`}
+};
+const PAINT={white:['Λευκό','#f5f7fa'],red:['Κόκκινο ράλι','#e23b3b'],blue:['Μπλε Αιγαίου','#1f6fe5'],yellow:['Κίτρινο αστραπή','#ffc928'],green:['Πράσινο ζούγκλας','#1fa35a'],orange:['Πορτοκαλί φωτιά','#ff7a1a'],black:['Μαύρο νύχτας','#2f3646'],purple:['Μωβ γαλαξία','#8a4dff'],gold:['Χρυσό πρωταθλητή','#e0aa20']};
+const DECAL={none:'Χωρίς',num:'Αριθμός 5',stripe:'Ρίγες αγώνα',flame:'Φλόγες',check:'Καρό σημαία'};
+function decal(k,[x,y]){
+ if(k==='num')return `<circle cx="${x}" cy="${y}" r="7.5" fill="#fff"/><text x="${x}" y="${y+4}" text-anchor="middle" font-family="Play,sans-serif" font-weight="700" font-size="11" fill="#111">5</text>`;
+ if(k==='stripe')return `<rect x="${x-26}" y="${y-4}" width="52" height="3" fill="#fff"/><rect x="${x-26}" y="${y+1}" width="52" height="3" fill="#fff"/>`;
+ if(k==='flame')return `<path d="M${x+22} ${y} q-14 -7 -30 -2 q8 2 10 4 q-10 0 -16 4 q14 2 36 -6z" fill="#ff7a1a"/><path d="M${x+20} ${y} q-10 -4 -20 0 q8 1 20 0z" fill="#ffd34d"/>`;
+ if(k==='check')return [0,1,2,3].map(i=>[0,1].map(j=>`<rect x="${x-8+i*4}" y="${y-4+j*4}" width="4" height="4" fill="${(i+j)%2?'#111':'#fff'}"/>`).join('')).join('');
+ return '';
+}
+const veh=(id,paint,dk)=>{const v=VEH[id];return `<svg class="v" viewBox="0 0 120 60" aria-hidden="true">${v.d(PAINT[paint]?PAINT[paint][1]:paint)}${dk?decal(dk,v.a):''}</svg>`};
+
+/* ---------- people ---------- */
+const HEROES={
+ lefteris:{n:'Λευτέρης',r:'Οδηγός ράλι',c:'#e23b3b',v:'#ffd34d'},
+ marina:{n:'Μαρίνα',r:'Καπετάνισσα',c:'#1f6fe5',v:'#9fd3ff'},
+ aris:{n:'Άρης',r:'Πιλότος αγώνων',c:'#ffb000',v:'#1d232f'},
+ danai:{n:'Δανάη',r:'Κυβερνήτρια ταχύπλοου',c:'#1fa35a',v:'#ffffff'}
+};
+const COMPS={
+ mech:{n:'Σπύρος ο Μηχανικός',c:'#ff7a1a',v:'#1d232f',h:'fifty',p:'Νίτρο 50:50 ×3',d:'Σβήνει δύο λάθος απαντήσεις.',say:['Πάτα γκάζι, το έχεις!','Η μηχανή δουλεύει ρολόι!','Ωραία στροφή!']},
+ nav:{n:'Ίρις η Πλοηγός',c:'#18b6c9',v:'#ffffff',h:'second',p:'Σωσίβιο ×3',d:'Αν κάνεις λάθος, ξαναπροσπαθείς.',say:['Σωστή πορεία, καπετάνιε!','Ούριος άνεμος!','Τα πας τέλεια!']},
+ crew:{n:'Το Πλήρωμα',c:'#8a4dff',v:'#ffd34d',h:'poll',p:'Ασύρματος ×3',d:'Ρωτάς την παρέα και βλέπεις τι ψηφίζει.',say:['Η παρέα χειροκροτεί!','Μπράβο, συνέχισε!','Είσαι φωτιά σήμερα!']},
+ solo:{n:'Μόνος μου',c:'#5b6b8c',v:'#ffc928',h:null,p:'Διπλά νομίσματα',d:'Χωρίς συνοδηγό: 20 νομίσματα για κάθε σωστή.',say:['Μόνος σου και σωστός!','Αυτό είναι ταλέντο!','Κανείς δεν σε προλαβαίνει!']}
+};
+const HELP={fifty:'Νίτρο 50:50',second:'Σωσίβιο',poll:'Ασύρματος'};
+const helm=(c,v)=>`<svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="#0e1626"/><path d="M10 34 Q8 12 28 10 Q48 10 48 32 L48 40 Q40 46 28 46 Q14 46 10 40Z" fill="${c}"/><path d="M22 24 Q36 20 47 26 L47 34 Q36 36 22 33Z" fill="${v}"/><path d="M12 38 Q28 44 46 38" stroke="#0003" stroke-width="3" fill="none"/></svg>`;
+
+/* ---------- levels ---------- */
+const LV=[
+ ['car','Πίστα καρτ: η αφετηρία','rally'],
+ ['boat','Λιμάνι: πρώτη βόλτα','sail'],
+ ['car','Ράλι στο βουνό','jeep'],
+ ['boat','Ιστιοδρομία στον κόλπο','speed'],
+ ['car','Τζιπ στην άμμο','sport'],
+ ['boat','Ταχύπλοα στο Αιγαίο','jetski'],
+ ['car','Πίστα ταχύτητας','f1'],
+ ['boat','Jet ski στα κύματα','offshore'],
+ ['car','Grand Prix μονοθεσίων','gold'],
+ ['boat','Μεγάλος τελικός offshore','amph']
+];
+const RIVALS=[['Αστραπή',.78,'#8a93a6'],['Τορνάντο',.56,'#c7a26b']];
+const lvQ=k=>Q.map((_,i)=>i).filter(i=>i%10===k);
+const SHOP=[
+ ...['red','blue','yellow','green','orange','black','purple'].map(k=>({id:'paint:'+k,cat:'paint',k,price:30})),
+ ...['num','stripe','flame','check'].map(k=>({id:'decal:'+k,cat:'decal',k,price:50})),
+ ...['fifty','second','poll'].map(k=>({id:'boost:'+k,cat:'boost',k,price:40}))
+];
+
+/* ---------- state ---------- */
+const fresh=()=>({hero:null,comp:null,coins:0,stars:Array(10).fill(-1),best:Array(10).fill(0),own:['kart','dinghy','paint:white','decal:none'],car:'kart',boat:'dinghy',paint:'white',decal:'none',boost:{fifty:0,second:0,poll:0},done:0});
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.stars)S=fresh();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const starsTot=()=>S.stars.reduce((a,b)=>a+Math.max(b,0),0);
+const unlocked=k=>k===0||S.stars[k-1]>0;
+let view='map',R=null;
+
+function toast(t){const el=$("toast");el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2200);}
+function floatTxt(t){const d=document.createElement('div');d.className='float';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1000);}
+
+function header(){
+ const h=HEROES[S.hero],c=COMPS[S.comp];
+ $("who").innerHTML=h?`${helm(h.c,h.v)}<div><b>${h.n}</b><small>${h.r}${c?' · '+(S.comp==='solo'?'χωρίς συνοδηγό':'με '+c.n):''}</small></div>`:`<div><b>Ο Μεγάλος Αγώνας της Γλώσσας</b><small>Ε΄ Δημοτικού · ενότητες 1–6</small></div>`;
+ $("stars").textContent=starsTot();$("coins").textContent=S.coins;
+ document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.v===view));
+ $("tabs").style.display=R?'none':'';
+}
+function go(v){if(v==='notes'){openNotes();return;}view=v;R=null;render();window.scrollTo(0,0);}
 function render(){
-  if(st.cur===N){renderResults();}else{
-  const i=st.cur,[t,q,o,e]=Q[i],a=st.ans[i],ord=st.ord[i];
-  view.innerHTML=`<div class="meta"><span class="qn">Ερώτηση ${i+1} από ${N}</span><button class="chip" data-th="${t}">${T[t]}</button></div>
-  <div class="q">${q}</div>
-  <div class="opts">${ord.map((k,j)=>`<button class="opt${a!==null&&k===0?' ok':''}${a!==null&&a===k&&k!==0?' no':''}" data-k="${k}" ${a!==null?'disabled':''}><b>${L[j]}</b><span>${o[k]}</span></button>`).join('')}</div>
-  <div class="fb ${a===null?'':(a===0?'ok show':'no show')}">${a===null?'':`<strong>${a===0?'Σωστά, μπράβο!':'Όχι ακριβώς. Σωστή απάντηση: '+o[0]}</strong>${e}`}</div>
-  <div class="nav"><button class="btn" id="prev" ${i===0?'disabled':''}>‹ Προηγούμενη</button>
-  <button class="btn link" data-th="${t}">${a===null?'Δες τη θεωρία πριν απαντήσεις':'Διάβασε τη θεωρία'}</button>
-  <button class="btn fill" id="next">${i===N-1?'Αποτελέσματα':'Επόμενη ›'}</button></div>`;
-  view.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{st.ans[i]=+b.dataset.k;save();render();});
-  $("prev").onclick=()=>go(i-1);$("next").onclick=()=>go(i+1);}
-  view.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>openNotes(b.dataset.th));
-  map.innerHTML=Q.map((_,j)=>`<button data-j="${j}" class="${st.ans[j]===null?'':(st.ans[j]===0?'g':'r')}${j===st.cur?' cur':''}" aria-label="Ερώτηση ${j+1}">${j+1}</button>`).join('');
-  const d=done(),r=right();
-  $("progTxt").textContent=`${d}/${N} απαντημένες`;$("scoreTxt").textContent=`Σωστές: ${r}`;
-  $("barG").style.width=r/N*100+'%';$("barR").style.width=(d-r)/N*100+'%';
+ if(!S.ready){view='team';}
+ header();
+ const m=$("main");
+ if(R)return renderRace();
+ if(view==='team')m.innerHTML=teamHTML();
+ else if(view==='garage')m.innerHTML=garageHTML();
+ else m.innerHTML=mapHTML();
 }
-function renderResults(){
-  const d=done(),r=right(),by={};
-  Q.forEach((q,i)=>{const b=by[q[0]]||(by[q[0]]={n:0,ok:0,first:i});b.n++;if(st.ans[i]===0)b.ok++;});
-  const wrong=st.ans.filter(a=>a!==null&&a!==0).length;
-  const msg=r>=90?'Εξαιρετικά! Είσαι έτοιμος/έτοιμη για το διαγώνισμα.':r>=75?'Πολύ καλά! Λίγη επανάληψη στα θέματα με τα λάθη.':r>=50?'Καλή προσπάθεια. Διάβασε τις σημειώσεις στα θέματα που δυσκολεύτηκες.':'Μην απογοητεύεσαι. Διάβασε τη θεωρία και ξαναπροσπάθησε!';
-  view.innerHTML=`<div class="res"><h2>Τα αποτελέσματά σου</h2><div class="big">${r}<span style="font-size:.45em;color:var(--soft)"> / ${N}</span></div>
-  <p>${msg}${d<N?` Έχεις αφήσει ${N-d} αναπάντητες.`:''}</p>
-  <div class="rows">${Object.keys(by).map(t=>{const b=by[t];return `<div class="row"><button data-th="${t}">${T[t]}</button><span class="n">${b.ok}/${b.n}</span><div class="t"><i style="width:${b.ok/b.n*100}%"></i></div></div>`}).join('')}</div>
-  <div class="nav"><button class="btn" id="back">‹ Πίσω στις ερωτήσεις</button>
-  ${wrong?`<button class="btn" id="redo">Ξανά μόνο τα λάθη (${wrong})</button>`:''}
-  ${d<N?`<button class="btn" id="un">Πήγαινε στην πρώτη αναπάντητη</button>`:''}
-  <button class="btn fill" id="again">Νέα προσπάθεια</button></div></div>`;
-  $("back").onclick=()=>go(0);
-  $("again").onclick=reset;
-  if($("redo"))$("redo").onclick=()=>{st.ans=st.ans.map(a=>a===0?0:null);st.ord=st.ord.map(o=>shuf(o));st.cur=st.ans.findIndex(a=>a===null);save();render();};
-  if($("un"))$("un").onclick=()=>go(st.ans.findIndex(a=>a===null));
-}
-function go(i){st.cur=Math.max(0,Math.min(N,i));save();render();view.scrollIntoView({block:'start',behavior:'smooth'});}
-function reset(){st=fresh();save();render();}
-map.onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.j);};
 
+/* ---------- map ---------- */
+function mapHTML(){
+ const tot=starsTot();
+ return `<div class="sec-h"><div><h2>Οι πίστες του πρωταθλήματος</h2><p>10 αγώνες, 10 ερωτήσεις ο καθένας. Με 6 σωστές περνάς στην επόμενη πίστα και κερδίζεις καινούργιο όχημα.</p></div></div>
+ <div class="levels">${LV.map(([t,name,rw],k)=>{const st=S.stars[k],ok=unlocked(k);
+ const prize=rw==='gold'?'Χρυσή βαφή πρωταθλητή':VEH[rw].n;
+ const show=t==='car'?S.car:S.boat;
+ return `<button class="lv ${t}" data-lv="${k}" ${ok?'':'disabled'}><span class="n">ΠΙΣΤΑ ${k+1} · ${t==='car'?'ΑΥΤΟΚΙΝΗΤΑ':'ΣΚΑΦΗ'}</span><h3>${name}</h3>
+ <span class="st">${[0,1,2].map(i=>`<i class="${st>i?'on':''}">★</i>`).join('')}</span>
+ <span class="rw">${st>0?`Καλύτερο: ${S.best[k]}/10`:`Βραβείο: ${prize}`}</span>${ok?'':'<span class="lock">Κλειδωμένη</span>'}${veh(show,S.paint,S.decal)}</button>`}).join('')}</div>
+ <div class="champ">${veh('amph',tot>=30?'gold':S.paint,'check')}<div><b>${S.stars.every(s=>s>0)?'Πρωταθλητής! Τελείωσες όλες τις πίστες!':'Στόχος: 30 αστέρια'}</b><div class="hint">Έχεις ${tot} από 30. Με 3 αστέρια σε μια πίστα σημαίνει 10/10. Μπορείς να ξανατρέξεις όποια πίστα θέλεις.</div></div></div>`;
+}
+
+/* ---------- team ---------- */
+function teamHTML(){
+ const first=!S.ready;
+ return `<div class="sec-h"><div><h2>${first?'Φτιάξε την ομάδα σου':'Η ομάδα μου'}</h2><p>Διάλεξε τον ήρωά σου και τον συνοδηγό που θα σε βοηθάει στις δύσκολες ερωτήσεις.</p></div></div>
+ <h3 class="g">1. Ο ήρωας που οδηγεί</h3>
+ <div class="cards">${Object.entries(HEROES).map(([k,h])=>`<button class="card ${S.hero===k?'on':''}" data-hero="${k}">${helm(h.c,h.v)}<div><b>${h.n}</b><small>${h.r}</small></div></button>`).join('')}</div>
+ <h3 class="g">2. Ο συνοδηγός σου</h3>
+ <p class="hint">Ο συνοδηγός σού δίνει 3 βοήθειες σε κάθε πίστα. Αν τρέξεις μόνος σου, παίρνεις διπλά νομίσματα.</p>
+ <div class="cards">${Object.entries(COMPS).map(([k,c])=>`<button class="card ${S.comp===k?'on':''}" data-comp="${k}">${helm(c.c,c.v)}<div><b>${c.n}</b><small>${c.d}</small><span class="pw">${c.p}</span></div></button>`).join('')}</div>
+ ${first?`<button class="btn" id="startBtn" ${S.hero&&S.comp?'':'disabled'}>Στην αφετηρία!</button>`:'<p class="hint">Οι αλλαγές ισχύουν από την επόμενη πίστα.</p><button class="btn" id="startBtn">Στις πίστες</button>'}`;
+}
+
+/* ---------- garage ---------- */
+function garageHTML(){
+ const own=id=>S.own.includes(id);
+ const vcard=(id)=>{const v=VEH[id],o=own(id),k=LV.findIndex(l=>l[2]===id),on=(v.t==='boat'?S.boat:S.car)===id||(id==='amph'&&(S.car===id||S.boat===id));
+  return `<button class="it ${on?'on':''} ${o?'':'lockd'}" data-veh="${id}" ${o?'':'disabled'}>${veh(id,o?S.paint:'#3a4560',o?S.decal:'none')}<b>${v.n}</b><small>${o?(on?'Σε χρήση':'Πάτα για να το πάρεις'):`Τερμάτισε την πίστα ${k+1}`}</small></button>`};
+ const cars=Object.keys(VEH).filter(k=>VEH[k].t!=='boat'),boats=Object.keys(VEH).filter(k=>VEH[k].t!=='car');
+ const shopItem=it=>{const o=own(it.id);
+  if(it.cat==='paint'){const on=S.paint===it.k;return `<button class="it ${on?'on':''}" data-buy="${it.id}"><span class="sw" style="background:${PAINT[it.k][1]}"></span><b>${PAINT[it.k][0]}</b><small>${o?(on?'Σε χρήση':'Πάτα για βάψιμο'):`<span class="coin" style="display:inline-block;vertical-align:-3px"></span> ${it.price}`}</small></button>`;}
+  if(it.cat==='decal'){const on=S.decal===it.k;return `<button class="it ${on?'on':''}" data-buy="${it.id}">${veh(S.car,S.paint,it.k)}<b>${DECAL[it.k]}</b><small>${o?(on?'Σε χρήση':'Πάτα για να το κολλήσεις'):`<span class="coin" style="display:inline-block;vertical-align:-3px"></span> ${it.price}`}</small></button>`;}
+  return `<button class="it" data-buy="${it.id}"><b>${HELP[it.k]}</b><small>${it.k==='fifty'?'Σβήνει 2 λάθος απαντήσεις':it.k==='second'?'Δεύτερη ευκαιρία σε λάθος':'Τι ψηφίζει η παρέα'}</small><small>Έχεις: ${S.boost[it.k]}</small><small><span class="coin" style="display:inline-block;vertical-align:-3px"></span> ${it.price}</small></button>`;};
+ const gold=own('paint:gold');
+ return `<div class="sec-h"><div><h2>Γκαράζ & Μαρίνα</h2><p>Κάθε σωστή απάντηση δίνει νομίσματα. Ξόδεψέ τα για βαφές, αυτοκόλλητα και ενισχύσεις. Τα οχήματα τα κερδίζεις στις πίστες.</p></div></div>
+ <div class="show"><div class="stage car">${veh(S.car,S.paint,S.decal)}<span>Αυτοκίνητο: ${VEH[S.car].n}</span></div><div class="stage boat">${veh(S.boat,S.paint,S.decal)}<span>Σκάφος: ${VEH[S.boat].n}</span></div></div>
+ <h3 class="g">Αυτοκίνητα</h3><div class="grid">${cars.map(vcard).join('')}</div>
+ <h3 class="g">Σκάφη</h3><div class="grid">${boats.map(vcard).join('')}</div>
+ <h3 class="g">Βαφές</h3><div class="grid">${['white'].map(k=>`<button class="it ${S.paint===k?'on':''}" data-buy="paint:white"><span class="sw" style="background:${PAINT.white[1]}"></span><b>Λευκό</b><small>${S.paint==='white'?'Σε χρήση':'Πάτα για βάψιμο'}</small></button>`).join('')}${SHOP.filter(i=>i.cat==='paint').map(shopItem).join('')}
+ <button class="it ${S.paint==='gold'?'on':''} ${gold?'':'lockd'}" data-buy="paint:gold" ${gold?'':'disabled'}><span class="sw" style="background:${PAINT.gold[1]}"></span><b>${PAINT.gold[0]}</b><small>${gold?(S.paint==='gold'?'Σε χρήση':'Πάτα για βάψιμο'):'Τερμάτισε την πίστα 9'}</small></button></div>
+ <h3 class="g">Αυτοκόλλητα</h3><div class="grid"><button class="it ${S.decal==='none'?'on':''}" data-buy="decal:none">${veh(S.car,S.paint,'none')}<b>Χωρίς</b><small>${S.decal==='none'?'Σε χρήση':'Βγάλε το αυτοκόλλητο'}</small></button>${SHOP.filter(i=>i.cat==='decal').map(shopItem).join('')}</div>
+ <h3 class="g">Ενισχύσεις για τις πίστες</h3><p class="hint">Τις χρησιμοποιείς σε οποιαδήποτε ερώτηση, εκτός από τις βοήθειες του συνοδηγού.</p><div class="grid">${SHOP.filter(i=>i.cat==='boost').map(shopItem).join('')}</div>`;
+}
+function buy(id){
+ const [cat,k]=id.split(':');const it=SHOP.find(s=>s.id===id);
+ if(cat==='boost'){if(S.coins<it.price)return toast(`Χρειάζεσαι ${it.price-S.coins} νομίσματα ακόμα`);S.coins-=it.price;S.boost[k]++;toast(`Πήρες: ${HELP[k]}!`);}
+ else if(S.own.includes(id)){S[cat]=k;}
+ else{if(S.coins<it.price)return toast(`Χρειάζεσαι ${it.price-S.coins} νομίσματα ακόμα`);S.coins-=it.price;S.own.push(id);S[cat]=k;toast('Ξεκλειδώθηκε!');}
+ save();render();
+}
+
+/* ---------- race ---------- */
+function startRace(k){
+ const qs=shuf(lvQ(k)),c=COMPS[S.comp];
+ R={k,qs,i:0,ok:0,miss:[],coins:0,streak:0,free:c.h?3:0,ord:qs.map(()=>shuf([0,1,2,3])),st:null};
+ newQ();render();window.scrollTo(0,0);
+}
+function newQ(){R.st={ans:null,gone:[],poll:null,second:false,wrongTry:null,help:false};}
+function avail(h){return (COMPS[S.comp].h===h?R.free:0)+S.boost[h];}
+function useHelp(h){
+ const st=R.st;if(st.ans!==null||avail(h)<1)return;
+ if(COMPS[S.comp].h===h&&R.free>0)R.free--;else S.boost[h]--;
+ st.help=true;const ord=R.ord[R.i];
+ if(h==='fifty'){st.gone=shuf(ord.filter(k=>k!==0&&k!==st.wrongTry)).slice(0,2);}
+ if(h==='second'){st.second=true;}
+ if(h==='poll'){const c=45+Math.floor(Math.random()*26);let rest=100-c;const others=ord.filter(k=>k!==0);const p={0:c};others.forEach((k,j)=>{const v=j===others.length-1?rest:Math.floor(Math.random()*(rest+1)*.6);p[k]=v;rest-=v;});st.poll=p;}
+ save();renderRace();
+}
+function answer(k){
+ const st=R.st;if(st.ans!==null||st.gone.includes(k)||st.wrongTry===k)return;
+ if(k!==0&&st.second&&st.wrongTry===null){st.wrongTry=k;st.second=false;renderRace(`Όχι αυτό! Το σωσίβιο σε κράτησε. Δοκίμασε ξανά.`);return;}
+ st.ans=k;const qi=R.qs[R.i];
+ if(k===0){R.ok++;R.streak++;let g=st.help||st.wrongTry!==null?5:(S.comp==='solo'?20:10);if(R.streak%3===0){g+=5;}R.coins+=g;S.coins+=g;floatTxt(`+${g}`);}
+ else{R.streak=0;R.miss.push(qi);}
+ save();renderRace();
+}
+function nextQ(){R.i++;if(R.i>=10)return finish();newQ();renderRace();window.scrollTo({top:0,behavior:'smooth'});}
+function lane(){
+ const t=LV[R.k][0],mine=t==='car'?S.car:S.boat,done=R.i+(R.st&&R.st.ans!==null?1:0);
+ const pos=p=>4+Math.min(p,10)/10*74;
+ const rows=[[`${HEROES[S.hero].n}`,R.ok,mine,S.paint,S.decal,'me'],...RIVALS.map(([n,s,c])=>[n,done*s,t==='car'?'rally':'speed',c,'none',''])];
+ return `<div class="lane ${t} ${R.streak>=3?'boost':''}"><div class="finish"></div>${rows.map(([n,p,v,c,d,me],j)=>`<div class="track" style="top:${j*(100/3)}%"><div class="racer ${me}" style="left:${pos(p)}%;top:16px"><span class="tag">${esc(n)}</span>${veh(v,c,d)}</div></div>`).join('')}</div>`;
+}
+function renderRace(msg){
+ header();
+ const [t,name]=LV[R.k],qi=R.qs[R.i],[tp,q,o,e]=Q[qi],st=R.st,ord=R.ord[R.i],c=COMPS[S.comp],h=HEROES[S.hero];
+ const done=st.ans!==null;
+ let talk='';
+ if(done&&st.ans===0)talk=`<div class="bubble ok"><strong>${pick(c.say)}${R.streak>=3&&R.streak%3===0?' Σερί 3 σωστών, +5 μπόνους!':''}</strong><p>${e}</p></div>`;
+ else if(done)talk=`<div class="bubble no"><strong>Δεν πειράζει, μαθαίνουμε! Σωστό είναι: «${o[0]}»</strong><p>${e}</p><button class="lnk" data-th="${tp}">Διάβασε τη θεωρία: ${T[tp]}</button></div>`;
+ else if(msg)talk=`<div class="bubble no"><strong>${msg}</strong></div>`;
+ else talk=`<div class="bubble"><strong>${R.i===0?`Πάμε! ${c.h?`Έχεις ${R.free} βοήθειες από ${S.comp==='crew'?'το πλήρωμα':'μένα'} σε αυτή την πίστα.`:'Τρέχεις μόνος σου: 20 νομίσματα για κάθε σωστή!'}`:pick(['Διάβασε προσεκτικά την ερώτηση.','Αν κολλήσεις, δες τις σημειώσεις.','Συγκεντρώσου, η γραμμή τερματισμού πλησιάζει!'])}</strong></div>`;
+ const helps=Object.keys(HELP).map(hk=>{const n=avail(hk);return `<button class="hb" data-help="${hk}" ${done||n<1?'disabled':''}>${HELP[hk]} <em>${n}</em></button>`}).join('');
+ $("main").innerHTML=`<div class="race">
+ <div class="rhead"><div><div class="meta">Πίστα ${R.k+1} · ${t==='car'?'Αυτοκίνητα':'Σκάφη'}</div><h2>${name}</h2></div><button class="btn ghost" id="quit">Έξοδος</button></div>
+ ${lane()}
+ <div class="qcard">
+  <div class="qtop"><span class="qno">Ερώτηση ${R.i+1}/10</span><button class="chip" data-th="${tp}">${T[tp]}</button><span class="pill" style="margin-inline-start:auto">Σωστές: ${R.ok}</span></div>
+  <div class="q">${q}</div>
+  <div class="opts">${ord.map((k,j)=>{const cls=done?(k===0?'ok':(k===st.ans?'no':'')):(st.gone.includes(k)||st.wrongTry===k?(st.wrongTry===k?'no gone':'gone'):'');
+   const pv=st.poll?st.poll[k]:null;
+   return `<button class="opt ${cls}" data-k="${k}" ${done||st.gone.includes(k)||st.wrongTry===k?'disabled':''}>${pv!=null?`<i class="poll" style="width:${pv}%"></i>`:''}<b>${L[j]}</b><span>${o[k]}</span>${pv!=null?`<span class="pct">${pv}%</span>`:''}</button>`}).join('')}</div>
+  <div class="helps">${helps}<button class="hb notes" data-th="${tp}">Σημειώσεις</button></div>
+  <div class="talk">${helm(c.c,c.v)}${talk}</div>
+  ${done?`<div class="next"><span></span><button class="btn" id="nextBtn">${R.i===9?'Τερματισμός!':'Επόμενη ερώτηση'}</button></div>`:''}
+ </div></div>`;
+}
+function finish(){
+ const k=R.k,ok=R.ok,stars=ok>=10?3:ok>=8?2:ok>=6?1:0,place=ok>=8?1:ok>=6?2:3;
+ const prev=S.stars[k];let bonus=stars*15+(place===1?20:0),prize=null;
+ if(stars>0&&prev<1){const rw=LV[k][2];const id=rw==='gold'?'paint:gold':rw;if(!S.own.includes(id)){S.own.push(id);prize=rw;}}
+ S.stars[k]=Math.max(prev,stars);S.best[k]=Math.max(S.best[k],ok);S.coins+=bonus;R.coins+=bonus;save();
+ const name=LV[k][1];
+ header();
+ $("main").innerHTML=`<div class="pod">
+ <div class="place">${place===1?'1η θέση!':place===2?'2η θέση!':'3η θέση'}</div>
+ <h2>${name}: ${ok}/10 σωστές</h2>
+ <div class="bigst">${[0,1,2].map(i=>`<i class="${stars>i?'on':''}">★</i>`).join('')}</div>
+ <p>${stars?`Κέρδισες <b>${R.coins}</b> νομίσματα σε αυτή την πίστα (μαζί με μπόνους ${bonus}).`:'Χρειάζεσαι τουλάχιστον 6 σωστές για να περάσεις. Διάβασε τις σημειώσεις και ξαναδοκίμασε!'} ${R.coins&&!stars?`Κράτησες τα ${R.coins} νομίσματα που μάζεψες.`:''}</p>
+ ${prize?`<div class="prize"><b>Ξεκλείδωσες: ${prize==='gold'?PAINT.gold[0]:VEH[prize].n}!</b>${prize==='gold'?veh(S.car,'gold',S.decal):veh(prize,S.paint,S.decal)}<div class="hint">Βρίσκεται στο Γκαράζ & Μαρίνα.</div></div>`:''}
+ ${R.miss.length?`<div class="miss"><h3>Τα λάθη σου: μάθε τα σωστά</h3><ol>${R.miss.map(i=>`<li>${Q[i][1]}<br><span class="c">Σωστό: ${Q[i][2][0]}</span> · <button class="lnk" data-th="${Q[i][0]}" style="background:none;border:0;color:var(--y);text-decoration:underline;padding:0">θεωρία</button></li>`).join('')}</ol></div>`:'<p><b>Καμία λάθος απάντηση. Τέλειος αγώνας!</b></p>'}
+ <div class="next" style="justify-content:center"><button class="btn ghost" data-again="${k}">Ξανά αυτή την πίστα</button>${k<9&&stars?`<button class="btn" data-lv="${k+1}">Επόμενη πίστα</button>`:''}<button class="btn ghost" id="toMap">Στις πίστες</button></div>
+ </div>`;
+ R=null;$("tabs").style.display='none';
+}
+
+/* ---------- notes ---------- */
 const jump=$("jump");
 jump.innerHTML=`<option value="">Διάλεξε θέμα…</option>`+Object.keys(T).map(t=>`<option value="${t}">${T[t]}</option>`).join('');
 jump.onchange=()=>{if(jump.value)showSec(jump.value)};
 function showSec(t){const s=$("n-"+t);if(!s)return;s.scrollIntoView({block:'start'});s.classList.remove('hl');void s.offsetWidth;s.classList.add('hl');}
-function openNotes(t){document.body.classList.add('open');if(t){jump.value=t;setTimeout(()=>showSec(t),60);}$("closeBtn").focus();}
-function closeNotes(){document.body.classList.remove('open');}
-$("notesBtn").onclick=()=>openNotes(st.cur<N?Q[st.cur][0]:null);
-$("closeBtn").onclick=closeNotes;$("shade").onclick=closeNotes;
-let armed=false;
-$("resetBtn").onclick=e=>{const b=e.currentTarget;if(!armed){armed=true;b.textContent='Σίγουρα; Πάτα ξανά';setTimeout(()=>{armed=false;b.textContent='Από την αρχή'},3000);}else{armed=false;b.textContent='Από την αρχή';reset();}};
+function openNotes(t){document.body.classList.add('open');if(t){jump.value=t;setTimeout(()=>showSec(t),60);}$("closeN").focus();}
+const closeNotes=()=>document.body.classList.remove('open');
+$("closeN").onclick=closeNotes;$("shade").onclick=closeNotes;
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const d=b.dataset;
+ if(d.v)return go(d.v);
+ if(d.th)return openNotes(d.th);
+ if(d.lv!==undefined)return startRace(+d.lv);
+ if(d.again!==undefined)return startRace(+d.again);
+ if(d.hero){S.hero=d.hero;save();return render();}
+ if(d.comp){S.comp=d.comp;save();return render();}
+ if(d.veh){const v=VEH[d.veh];if(v.t!=='boat')S.car=d.veh;if(v.t!=='car')S.boat=d.veh;save();return render();}
+ if(d.buy)return buy(d.buy);
+ if(d.help)return useHelp(d.help);
+ if(d.k!==undefined)return answer(+d.k);
+ if(b.id==='nextBtn')return nextQ();
+ if(b.id==='startBtn'){S.ready=1;save();view='map';return render();}
+ if(b.id==='toMap')return go('map');
+ if(b.id==='quit'){if(b.dataset.sure){R=null;return go('map');}b.dataset.sure=1;b.textContent='Σίγουρα; Χάνεις την πρόοδο της πίστας';return;}
+});
 document.addEventListener('keydown',e=>{
-  if(e.key==='Escape')return closeNotes();
-  if(document.body.classList.contains('open')||e.target.tagName==='SELECT')return;
-  if(e.key==='ArrowRight')go(st.cur+1);else if(e.key==='ArrowLeft')go(st.cur-1);
-  else if(/^[1-4]$/.test(e.key)&&st.cur<N&&st.ans[st.cur]===null){const b=view.querySelectorAll('.opt')[+e.key-1];if(b)b.click();}
+ if(e.key==='Escape')return closeNotes();
+ if(!R||document.body.classList.contains('open'))return;
+ if(/^[1-4]$/.test(e.key)&&R.st.ans===null){const bs=document.querySelectorAll('.opt');const x=bs[+e.key-1];if(x&&!x.disabled)x.click();}
+ else if(e.key==='Enter'&&R.st.ans!==null){const n=$("nextBtn");if(n)n.click();}
 });
 render();
 }
